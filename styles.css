@@ -47,11 +47,11 @@ body {
   background: var(--blue);
 }
 
-h1, h2, h3, p, figure, dl, dd {
+h1, h2, h3, h4, p, figure, dl, dd {
   margin: 0;
 }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
   font-family: var(--display);
   font-weight: 700;
   font-optical-sizing: auto;
@@ -65,6 +65,10 @@ h2 {
 
 h3 {
   font-size: clamp(1.43rem, 2.4vw, 2rem);
+}
+
+h4 {
+  font-size: clamp(1.28rem, 2.1vw, 1.65rem);
 }
 
 a {
@@ -327,6 +331,10 @@ img {
   overflow: hidden;
 }
 
+.feature + .feature {
+  margin-top: 1.2rem;
+}
+
 .feature-copy, .feature-results {
   padding: clamp(1.25rem, 4vw, 3rem);
 }
@@ -357,8 +365,8 @@ img {
   font-size: clamp(2.1rem, 4.3vw, 3.65rem);
 }
 
-.feature-copy h3 + p,
-.project h3 + p,
+.feature-copy h3 ~ p,
+.project :is(h3, h4) + p,
 .publication h3 + p,
 .experience-entry .job-title + p {
   margin-top: .65rem;
@@ -369,7 +377,10 @@ img {
   max-width: 46ch;
 }
 
-.feature-copy .text-link {
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
   margin-top: .72rem;
 }
 
@@ -415,9 +426,31 @@ img {
   margin-top: .43rem;
 }
 
+.linnet-feature .feature-copy {
+  align-self: center;
+}
+
+.linnet-preview {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.15rem, 3vw, 2rem);
+  border-inline-start: 1px solid var(--line);
+  background: #e6eee8;
+}
+
+.linnet-preview img {
+  width: min(100%, 10.75rem);
+  height: auto;
+  border-radius: .65rem;
+}
+
+.project-group {
+  margin-top: clamp(2.2rem, 5vw, 3.75rem);
+}
+
 .other-work {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.2rem;
   margin-top: 1.2rem;
 }
@@ -428,12 +461,16 @@ img {
   padding: clamp(1.15rem, 3vw, 2.1rem);
 }
 
-.project h3, .publication h3 {
+.project :is(h3, h4), .publication h3 {
   margin-top: .48rem;
 }
 
 .project .text-link {
   margin-top: .45rem;
+}
+
+.open-source-project {
+  margin-top: 1.2rem;
 }
 
 .split-section {
@@ -548,6 +585,19 @@ img {
   padding-block: clamp(2.6rem, 6vw, 5rem);
 }
 
+.contact-profile {
+  display: flex;
+  align-items: center;
+  gap: clamp(.85rem, 3vw, 1.6rem);
+}
+
+.contact-portrait {
+  flex: none;
+  width: clamp(4.5rem, 10vw, 7rem);
+  height: auto;
+  border-radius: .65rem;
+}
+
 .contact h2 + p {
   margin-top: .7rem;
   color: var(--blue-light);
@@ -613,7 +663,7 @@ img {
     aspect-ratio: 1.36;
   }
 
-  .feature-results {
+  .feature-results, .linnet-preview {
     border-inline-start: 0;
     border-top: 1px solid var(--line);
   }
