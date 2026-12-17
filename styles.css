@@ -44,7 +44,8 @@
   --blue: #a4b5ff;
   --blue-hover: #c0ccff;
   --on-blue: #101638;
-  --blue-panel: #19245c;
+  --blue-panel: #191e2e;
+  --blue-light: var(--muted);
   --blue-wash: #202843;
   --result-line: #414e72;
   --result-text: #d3dcfa;
@@ -339,6 +340,19 @@ img {
   aspect-ratio: 1.025;
 }
 
+[data-theme="dark"] .hero-figure {
+  background: #101118;
+}
+
+[data-theme="dark"] .hero-figure img {
+  object-position: 95% center;
+}
+
+.hero-figure picture {
+  display: block;
+  height: 100%;
+}
+
 .hero-figure img {
   width: 100%;
   height: 100%;
@@ -621,6 +635,35 @@ img {
 .site-footer {
   color: var(--white);
   background: var(--blue-panel);
+}
+
+[data-theme="dark"] .site-footer {
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+}
+
+[data-theme="dark"] .contact-links .button {
+  background: var(--blue);
+  color: var(--on-blue);
+}
+
+[data-theme="dark"] .contact-links .secondary {
+  background: transparent;
+  border-color: #687493;
+  color: var(--blue);
+}
+
+[data-theme="dark"] .contact-links .button:hover {
+  background: var(--blue-hover);
+  color: var(--on-blue);
+}
+
+[data-theme="dark"] .footer-end {
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .footer-end .text-link {
+  color: var(--blue);
 }
 
 .site-footer a:focus-visible {

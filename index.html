@@ -8,13 +8,14 @@
   <meta name="theme-color" content="#f8f7f3">
   <script>
     const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-    let preference, toggle;
+    let preference, toggle, nightSource;
     try {
       preference = localStorage.getItem('theme');
     } catch { /* Storage may be disabled. */ }
 
     function applyTheme() {
       const dark = preference ? preference === 'dark' : systemTheme.matches;
+      if (nightSource) nightSource.media = dark ? 'all' : 'not all';
       toggle?.setAttribute('aria-pressed', String(dark));
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       document.querySelector('meta[name="theme-color"]').content = dark ? '#12141d' : '#f8f7f3';
@@ -86,10 +87,19 @@
         </div>
       </div>
       <figure class="hero-figure">
-        <img src="assets/madrid-rooftops.webp"
-          srcset="assets/madrid-rooftops-small.webp 640w, assets/madrid-rooftops.webp 1040w"
-          sizes="(max-width: 760px) calc(100vw - 2 * clamp(18px, 5vw, 72px)), (max-width: 1352px) 40vw, 500px"
-          width="1040" height="1300" fetchpriority="high" alt="">
+        <picture>
+          <source media="(prefers-color-scheme: dark)"
+            srcset="assets/madrid-after-dark-small.webp 760w, assets/madrid-after-dark.webp 1540w"
+            sizes="(max-width: 760px) 118vw, (max-width: 1352px) 70vw, 870px">
+          <img src="assets/madrid-rooftops.webp"
+            srcset="assets/madrid-rooftops-small.webp 640w, assets/madrid-rooftops.webp 1040w"
+            sizes="(max-width: 760px) calc(100vw - 2 * clamp(18px, 5vw, 72px)), (max-width: 1352px) 40vw, 500px"
+            width="1040" height="1300" fetchpriority="high" alt="">
+        </picture>
+        <script>
+          nightSource = document.querySelector('.hero-figure source');
+          applyTheme();
+        </script>
         <figcaption>Based in Madrid, Spain</figcaption>
       </figure>
     </section>
