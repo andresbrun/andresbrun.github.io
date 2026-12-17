@@ -469,8 +469,14 @@ img {
   margin-top: .45rem;
 }
 
-.open-source-project {
-  margin-top: 1.2rem;
+.project-stars {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.repository-link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .split-section {
