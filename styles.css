@@ -951,7 +951,8 @@ dialog label {
   touch-action: pan-y pinch-zoom;
   padding-top: 78px;
   overflow: clip;
-  overflow-clip-margin: 15px;
+  /* Let cards pass behind the tab bar without enlarging the scroll area. */
+  overflow-clip-margin: 100dvh;
 }
 .deck .job {
   grid-area: 1 / 1;
