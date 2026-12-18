@@ -537,7 +537,35 @@ function applyTheme(mode) {
     mode === "dark" ? "#12161e" : "#eeeef6";
 }
 show(location.hash === "#skills" ? 3 : 0);
-setInterval(() => {
+function updateMadridTime() {
+  $(".island time").textContent = clock.format(new Date());
   if ($(".time strong"))
     $(".time strong").textContent = clock.format(new Date());
-}, 10000);
+}
+updateMadridTime();
+setInterval(updateMadridTime, 10000);
+
+const island = $(".island");
+const contact = $("#contact");
+function setContact(open) {
+  island.classList.toggle("expanded", open);
+  contact.setAttribute("aria-expanded", String(open));
+  $("#contact-links").inert = !open;
+}
+contact.onclick = () => setContact(!island.classList.contains("expanded"));
+document.addEventListener("pointerdown", (event) => {
+  if (!island.contains(event.target)) setContact(false);
+});
+island.addEventListener("focusout", (event) => {
+  if (!island.contains(event.relatedTarget)) setContact(false);
+});
+island.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    setContact(false);
+    contact.focus();
+  }
+});
+$("#contact-links").onclick = (event) => {
+  if (event.target.closest("button")) main.focus({preventScroll:true});
+  setContact(false);
+};
