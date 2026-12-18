@@ -441,7 +441,7 @@ function employerIcon(id) {
 }
 function madridHome() {
   return `<div class="widgets">
-    <button class="glass wide intro" data-tab="4">${portrait}<span>Senior iOS Engineer<small>iOS since 2011 · Swift Concurrency</small></span>›</button>
+    <button class="glass wide intro" data-tab="4">${portrait}<span>Senior iOS Engineer<small>iOS since 2011 · Swift 6 Concurrency</small></span>›</button>
     <button class="glass metric" data-tab="2" data-employer="cabify">Cabify<strong>80%</strong>of views moved from UIKit to SwiftUI</button>
     <button class="glass metric" data-id="1">Cabify<strong>~35%</strong>shorter builds with Bitrise</button>
     <button class="glass wide" data-id="2">${employerIcon("super")}<span>Mobile platform<small>Migrated 60% of Super’s 1M+ line codebase to Swift 6</small></span>›</button>
@@ -493,7 +493,7 @@ function madridCareer() {
 function madridProfile() {
   return `<section class="bio glass">${portrait}<h2>Andrés Brun Moreno</h2>iOS &amp; Mobile Platform Engineer<p>Madrid, Spain</p></section>
  <article class="about glass"><h2>What I enjoy</h2><p>I love figuring out where people get stuck and designing interactions that make the next step feel obvious. I get just as much joy from helping other teams build interfaces that delight their users.</p>
- <h2>Apple platforms</h2><p>Since 2011, I’ve shipped many iOS apps and maintained apps on a weekly release schedule. I specialize in Swift 6, SwiftUI, UIKit and Swift Concurrency, and I’ve built apps for iPhone, iPad, Mac and Apple Watch.</p>
+ <h2>Apple platforms</h2><p>Since 2011, I’ve shipped many iOS apps and maintained apps on a weekly release schedule. I specialize in SwiftUI, UIKit and Swift 6 Concurrency, and I’ve built apps for iPhone, iPad, Mac and Apple Watch.</p>
  <h2>Engineering teams</h2><p>I mentor engineers, help teams migrate from UIKit to SwiftUI and make builds faster. I also write reusable instructions for AI coding agents and define what they can do safely.</p></article>
  ${link("https://www.linkedin.com/in/abrunm/", "Get in touch on LinkedIn")}${link(gh, "Browse my GitHub")}`;
 }

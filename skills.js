@@ -16,7 +16,7 @@ const skills = [
       ],
     ],
     2,
-    ["Swift Concurrency", "Architecture"],
+    ["Swift 6 Concurrency", "Architecture"],
   ],
   [
     "CI/CD",
@@ -37,22 +37,22 @@ const skills = [
     ["Leadership", "Architecture"],
   ],
   [
-    "CloudKit",
+    "Combine",
     0,
     224,
-    "I built private iCloud sync for Linnet, a reminder app for keeping in touch.",
+    "I use Combine to connect streams of changing values to the interface.",
     [
       [
-        "Across devices",
-        "CloudKit keeps reminders in sync through the user’s own iCloud account.",
+        "A search field",
+        "A publisher can emit a value for every keystroke. Removing duplicate values and waiting for a pause avoids sending a request for every edit.",
       ],
       [
-        "On the device",
-        "The app, widget and Share Extension share a SwiftData store. The widget can read reminders without needing the main app on screen.",
+        "Managing subscriptions",
+        "I keep the subscription with the object that owns it and deliver UI changes on the main thread.",
       ],
     ],
-    0,
-    ["WidgetKit", "Architecture"],
+    null,
+    ["RxSwift", "async/await"],
   ],
   [
     "AI agents",
@@ -106,25 +106,25 @@ const skills = [
       ],
     ],
     0,
-    ["Swift", "WidgetKit"],
+    ["Swift", "Architecture"],
   ],
   [
-    "WidgetKit",
+    "RxSwift",
     0,
     165,
-    "I built a Home Screen widget that puts Linnet reminders within reach.",
+    "I use RxSwift to express how an interface reacts to multiple sources of change.",
     [
       [
-        "Shared data",
-        "The widget reads the same SwiftData store as the app and Share Extension.",
+        "A form example",
+        "Combining the latest values from several fields lets a form decide when to enable its Save button.",
       ],
       [
-        "Adding a reminder",
-        "The Share Extension gives people another way to add information to Linnet. The widget can then display that shared data.",
+        "View lifecycle",
+        "A dispose bag ties subscriptions to the lifetime of the screen. For reusable cells, I reset it when a cell gets new content.",
       ],
     ],
-    0,
-    ["CloudKit", "Tuist"],
+    null,
+    ["Combine", "UIKit"],
   ],
   [
     "Leadership",
@@ -199,9 +199,27 @@ const skills = [
     ["Architecture", "SwiftUI"],
   ],
   [
-    "Swift Concurrency",
+    "Swift 6 Concurrency",
     1,
     214,
+    "During a Swift 6 migration, I look at which parts of an app share mutable state and how to keep that access safe.",
+    [
+      [
+        "Isolation",
+        "I use the main actor for UI state. An actor can protect shared mutable data, such as a cache, when several tasks need it.",
+      ],
+      [
+        "Migration experience",
+        "I led Cabify’s move to Swift 6 and migrated 60% of Super’s iOS codebase. Concurrency checks help identify data races during that work.",
+      ],
+    ],
+    null,
+    ["Swift", "async/await"],
+  ],
+  [
+    "async/await",
+    1,
+    189,
     "I use async/await to make asynchronous code easier to follow and keep interfaces responsive.",
     [
       [
@@ -214,7 +232,7 @@ const skills = [
       ],
     ],
     null,
-    ["Swift", "SwiftUI"],
+    ["Swift 6 Concurrency", "Combine"],
   ],
 ];
 let preferredSkillList;
@@ -382,15 +400,44 @@ function simulateSkills(arena, items, gravity) {
     const w = arena.clientWidth,
       h = arena.clientHeight;
     if (!w || !h) return;
-    const scale = Math.min(w / 332, h / 456);
-    const radii = skills.map(([, level]) => [39, 50, 62][level] * scale);
+    // Pack by diameter so adding a skill never needs a hand-edited layout.
+    const radii = skills.map(([, level]) => [39, 50, 62][level]);
+    const rows = Array.from(
+      { length: Math.ceil(radii.length / 3.5) },
+      () => [],
+    );
+    const loads = rows.map(() => 0);
+    for (const [i, r] of Array.from(radii.entries()).sort(
+      (a, b) => b[1] - a[1],
+    )) {
+      const j = loads.indexOf(Math.min(...loads));
+      rows[j].push(i);
+      loads[j] += 2 * r;
+    }
+    rows.forEach((row, i) => {
+      if (i % 2) row.reverse();
+    });
+    const widths = loads;
+    const heights = rows.map(
+      (row) => 2 * Math.max(...row.map((i) => radii[i])),
+    );
+    const scale = Math.min(
+      w / (Math.max(...widths) + 8),
+      h / (heights.reduce((a, b) => a + b) + 6),
+    );
+    const centers = [];
+    let top = 2;
+    rows.forEach((row, j) => {
+      let left = (w - widths[j] * scale) / 2;
+      for (const i of row) {
+        const r = radii[i] * scale;
+        centers[i] = [left + r, top + (heights[j] * scale) / 2, r];
+        left += 2 * r;
+      }
+      top += heights[j] * scale;
+    });
     balls = items.map((btn, i) => {
-      const r = radii[i],
-        row = i - (i % 3);
-      const before = radii.slice(row, i).reduce((sum, n) => sum + 2 * n, 0);
-      const x = (w - 302 * scale) / 2 + before + r;
-      // Stagger the large circles so adjacent rows don't initially intersect.
-      const y = scale * (64 + Math.floor(i / 3) * 109);
+      const [x, y, r] = centers[i];
       const ball = Bodies.circle(
         x,
         y,
