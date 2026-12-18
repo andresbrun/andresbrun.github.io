@@ -34,7 +34,7 @@ const skills = [
       ],
     ],
     1,
-    ["Leadership", "Architecture"],
+    ["Team Management", "Architecture"],
   ],
   [
     "Combine",
@@ -55,7 +55,7 @@ const skills = [
     ["RxSwift", "async/await"],
   ],
   [
-    "AI agents",
+    "AI Workflows",
     1,
     269,
     "I build reusable coding workflows so engineers can share the approaches that work for them.",
@@ -70,7 +70,7 @@ const skills = [
       ],
     ],
     null,
-    ["Leadership", "CI/CD"],
+    ["Team Management", "CI/CD"],
   ],
   [
     "SwiftUI",
@@ -127,7 +127,7 @@ const skills = [
     ["Combine", "UIKit"],
   ],
   [
-    "Leadership",
+    "Team Management",
     1,
     35,
     "I work with engineers on technical decisions and career development.",
@@ -142,7 +142,7 @@ const skills = [
       ],
     ],
     null,
-    ["Architecture", "AI agents"],
+    ["Architecture", "AI Workflows"],
   ],
   [
     "UIKit",
@@ -178,7 +178,7 @@ const skills = [
       ],
     ],
     2,
-    ["Swift", "Leadership"],
+    ["Swift", "Team Management"],
   ],
   [
     "TCA",
@@ -234,10 +234,229 @@ const skills = [
     null,
     ["Swift 6 Concurrency", "Combine"],
   ],
+  [
+    "Product Thinking",
+    2,
+    203,
+    "I start with the moment someone gets stuck and work back to the smallest useful change.",
+    [
+      [
+        "The problem",
+        "Remembering a birthday is one thing. Remembering to follow up on a conversation a week later is harder.",
+      ],
+      [
+        "A product decision",
+        "I built recurring check-ins into Linnet alongside birthdays, so both kinds of reminders live in one place.",
+      ],
+    ],
+    0,
+    ["UX Engineering", "Product Ownership"],
+  ],
+  [
+    "UX Engineering",
+    2,
+    171,
+    "I look for ways to make an interaction feel simpler without hiding what people need.",
+    [
+      [
+        "More space for content",
+        "I built a reusable UIKit component that moves the header out of the way as someone reads.",
+      ],
+      [
+        "Keeping navigation close",
+        "In this portfolio, the active tab stays visible while you scroll. A tap brings the other tabs back without losing your place.",
+      ],
+    ],
+    4,
+    ["UIKit", "Product Thinking"],
+  ],
+  [
+    "A/B Testing",
+    2,
+    25,
+    "I help teams turn a design question into a test they can learn from.",
+    [
+      [
+        "Testing the experience",
+        "At Fever, I used A/B tests to evaluate changes to the iOS app.",
+      ],
+      [
+        "Making experiments repeatable",
+        "I’ve helped teams adopt mobile experimentation tools and worked with analysts to define how to evaluate a change.",
+      ],
+    ],
+    5,
+    ["Product Analytics", "Stakeholder Alignment"],
+  ],
+  [
+    "Product Analytics",
+    1,
+    275,
+    "I use data to decide where a product needs attention and whether a change helped.",
+    [
+      [
+        "Finding friction",
+        "At Quandoo, I used product analytics to guide iterations on the restaurant booking app.",
+      ],
+      [
+        "Choosing a measure",
+        "For a booking flow, I’d look at completed reservations and where people leave the process. A higher tap rate alone could be misleading.",
+      ],
+    ],
+    null,
+    ["A/B Testing", "Product Thinking"],
+  ],
+  [
+    "Product Ownership",
+    2,
+    220,
+    "I took Linnet from a personal need to a shipped product across four Apple platforms.",
+    [
+      [
+        "Choosing the scope",
+        "I focused on birthdays, recurring check-ins and follow-ups, with reminders people can reach from their Home Screen.",
+      ],
+      [
+        "Shipping the app",
+        "I built and released the app for iPhone, iPad, Mac and Apple Watch, including private iCloud sync.",
+      ],
+    ],
+    0,
+    ["Product Thinking", "Architecture"],
+  ],
+  [
+    "AI-assisted Prototyping",
+    1,
+    330,
+    "I’m interested in using coding agents to explore an interaction before committing to a design.",
+    [
+      [
+        "A working example",
+        "I used AI assistance to prototype this playground and compare different ways to explore my skills.",
+      ],
+      [
+        "What I tested",
+        "I tried different bubble sizes, glass treatments and navigation controls. The list gives people a way to explore the same material without motion.",
+      ],
+    ],
+    null,
+    ["AI Workflows", "UX Engineering"],
+  ],
+  [
+    "Technical Strategy",
+    2,
+    204,
+    "I help teams plan changes that take more than one release.",
+    [
+      [
+        "Setting direction",
+        "At Cabify, I set the technical direction for iOS as we moved to Swift 6 and SwiftUI.",
+      ],
+      [
+        "Keeping delivery moving",
+        "I defined migration guidelines while maintaining the build and testing systems behind weekly releases.",
+      ],
+    ],
+    1,
+    ["Architecture", "Developer Experience"],
+  ],
+  [
+    "Mentoring",
+    2,
+    163,
+    "I’ve supported engineers through individual coaching and shared learning.",
+    [
+      [
+        "One to one",
+        "As an engineering manager at Cabify, I worked with engineers on their career development.",
+      ],
+      [
+        "Across teams",
+        "At Super, I redesigned the guild meetings for 36 iOS developers to share engineering practices.",
+      ],
+    ],
+    null,
+    ["Team Management", "AI Workflows"],
+  ],
+  [
+    "Stakeholder Alignment",
+    1,
+    36,
+    "I work with product managers, engineers and analysts to agree on a decision and how to measure it.",
+    [
+      [
+        "A recurring question",
+        "When planning an experiment, the audience we choose influences what the results can tell us.",
+      ],
+      [
+        "Reaching agreement",
+        "I brought different perspectives together and documented the agreed approach so teams could reuse it for future decisions.",
+      ],
+    ],
+    null,
+    ["A/B Testing", "Technical Strategy"],
+  ],
+  [
+    "Developer Experience",
+    2,
+    258,
+    "I work on the tools and feedback loops that mobile engineers use every day.",
+    [
+      [
+        "Faster feedback",
+        "I helped migrate Cabify’s iOS builds to Bitrise. Builds became about 35% shorter during the migration.",
+      ],
+      [
+        "Shared foundations",
+        "On Super’s Core Native team I work on developer tools, performance and stability across markets.",
+      ],
+    ],
+    1,
+    ["CI/CD", "AI Workflows"],
+  ],
 ];
+const categories = {
+  Engineering: [
+    "Swift",
+    "Swift 6 Concurrency",
+    "async/await",
+    "SwiftUI",
+    "UIKit",
+    "Architecture",
+    "Combine",
+    "RxSwift",
+    "TCA",
+    "CI/CD",
+    "Tuist",
+  ],
+  Product: [
+    "Product Thinking",
+    "UX Engineering",
+    "A/B Testing",
+    "Product Analytics",
+    "Product Ownership",
+    "AI-assisted Prototyping",
+  ],
+  Leadership: [
+    "Technical Strategy",
+    "Mentoring",
+    "Stakeholder Alignment",
+    "Team Management",
+    "Developer Experience",
+    "AI Workflows",
+  ],
+};
+let selectedCategory = "Engineering";
 let preferredSkillList;
 function skillsView() {
-  return `<section class="skill-tools glass">
+  return `<div class="segments glass" role="radiogroup" aria-label="Skill category">
+    ${Object.keys(categories)
+      .map(
+        (category) =>
+          `<label><input type="radio" name="category" value="${category}" ${selectedCategory === category ? "checked" : ""}><span>${category}</span></label>`,
+      )
+      .join("")}
+    </div><section class="skill-tools">
     <p id="skill-hint" aria-live="polite"></p>
     <button id="tilt" aria-pressed="false" hidden>Tilt</button>
     </section><div class="arena" role="group" aria-label="Skills" aria-describedby="skill-hint"></div>`;
@@ -251,7 +470,7 @@ function mountSkills(root) {
   let list =
     !window.Matter ||
     (preferredSkillList ?? (reducedMotion.matches || root.clientHeight < 530));
-  let stop,
+  let simulation,
     tilting = false,
     active = true;
   const gravity = { x: 0, y: 1 };
@@ -308,7 +527,7 @@ function mountSkills(root) {
         { once: true },
       );
     };
-    arena.append(btn);
+
     return btn;
   });
   function orient(e) {
@@ -345,9 +564,41 @@ function mountSkills(root) {
       hint.textContent = "Tilt unavailable. Drag the bubbles instead.";
     }
   };
+  const segments = root.querySelector(".segments");
+  let switching = false;
+  function selectSegment() {
+    segments.style.setProperty(
+      "--segment",
+      Object.keys(categories).indexOf(selectedCategory),
+    );
+  }
+  segments.onchange = (event) => {
+    selectedCategory = event.target.value;
+    selectSegment();
+    resetNavigation();
+    root.scrollTop = 0;
+    if (switching) return;
+    if (list || reducedMotion.matches || !simulation) {
+      render();
+      return;
+    }
+    switching = true;
+    arena.inert = true;
+    simulation.release(render);
+  };
+  selectSegment();
   function render() {
-    stop?.();
-    disableTilt();
+    simulation?.stop();
+    simulation = null;
+    switching = false;
+    arena.inert = false;
+    if (list) disableTilt();
+    const indices = categories[selectedCategory].map((name) =>
+      skills.findIndex((skill) => skill[0] === name),
+    );
+    const visible = indices.map((i) => items[i]);
+    arena.replaceChildren(...visible);
+    arena.setAttribute("aria-label", selectedCategory + " skills");
     root.classList.toggle("skill-list", list);
     arena.classList.toggle("glass", list);
     toggle.title = list ? "Show bubbles" : "Show list";
@@ -365,7 +616,13 @@ function mountSkills(root) {
     hint.textContent = list
       ? "Select a skill to explore my experience."
       : "Drag or tap a bubble. Size reflects experience.";
-    if (!list) stop = simulateSkills(arena, items, gravity);
+    if (!list)
+      simulation = simulateSkills(
+        arena,
+        visible,
+        indices.map((i) => skills[i]),
+        gravity,
+      );
   }
   toggle.onclick = () => {
     preferredSkillList = list = !list;
@@ -376,16 +633,20 @@ function mountSkills(root) {
   render();
   return () => {
     active = false;
-    stop?.();
+    simulation?.stop();
     disableTilt();
   };
 }
-function simulateSkills(arena, items, gravity) {
+function simulateSkills(arena, items, entries, gravity) {
   const { Engine, Bodies, Body, Composite, Sleeping } = Matter;
   const engine = Engine.create({
     enableSleeping: true,
     positionIterations: 10,
   });
+  let floor,
+    ceiling,
+    exiting,
+    entering = !reducedMotion.matches;
   let balls = [],
     frame = 0,
     last = 0,
@@ -393,6 +654,7 @@ function simulateSkills(arena, items, gravity) {
     previousGravity = {};
   const clamp = (v, min, max) => Math.max(min, Math.min(v, max));
   function reset() {
+    if (exiting) return;
     items.forEach((btn) => btn.classList.remove("held"));
     drag = null;
     Composite.clear(engine.world, false);
@@ -401,9 +663,9 @@ function simulateSkills(arena, items, gravity) {
       h = arena.clientHeight;
     if (!w || !h) return;
     // Pack by diameter so adding a skill never needs a hand-edited layout.
-    const radii = skills.map(([, level]) => [39, 50, 62][level]);
+    const radii = entries.map(([, level]) => [39, 50, 62][level]);
     const rows = Array.from(
-      { length: Math.ceil(radii.length / 3.5) },
+      { length: Math.ceil(radii.length / (radii.length <= 6 ? 2 : 3)) },
       () => [],
     );
     const loads = rows.map(() => 0);
@@ -422,6 +684,7 @@ function simulateSkills(arena, items, gravity) {
       (row) => 2 * Math.max(...row.map((i) => radii[i])),
     );
     const scale = Math.min(
+      1.24, // Leave space for throwing bubbles in smaller categories.
       w / (Math.max(...widths) + 8),
       h / (heights.reduce((a, b) => a + b) + 6),
     );
@@ -436,11 +699,12 @@ function simulateSkills(arena, items, gravity) {
       }
       top += heights[j] * scale;
     });
+    const dropHeight = entering ? top : 0;
     balls = items.map((btn, i) => {
       const [x, y, r] = centers[i];
       const ball = Bodies.circle(
         x,
-        y,
+        y - dropHeight,
         r,
         {
           restitution: 0.58,
@@ -459,7 +723,7 @@ function simulateSkills(arena, items, gravity) {
           (2 * r - 5) /
             Math.max(
               5.3,
-              ...skills[i][0].split(" ").map((word) => word.length * 0.59),
+              ...entries[i][0].split(" ").map((word) => word.length * 0.59),
             ),
         ) + "px",
       );
@@ -467,12 +731,14 @@ function simulateSkills(arena, items, gravity) {
     });
     const wall = (x, y, w, h) =>
       Bodies.rectangle(x, y, w, h, { isStatic: true, friction: 0.18 });
+    floor = wall(w / 2, h + 50, w, 100);
+    ceiling = wall(w / 2, -50, w, 100);
     Composite.add(engine.world, [
       ...balls,
-      wall(-50, h / 2, 100, h),
-      wall(w + 50, h / 2, 100, h),
-      wall(w / 2, -50, w, 100),
-      wall(w / 2, h + 50, w, 100),
+      wall(-50, 0, 100, 4 * h),
+      wall(w + 50, 0, 100, 4 * h),
+      ...(entering ? [] : [ceiling]),
+      floor,
     ]);
     draw();
   }
@@ -485,7 +751,15 @@ function simulateSkills(arena, items, gravity) {
   }
   function tick(now) {
     frame = requestAnimationFrame(tick);
-    if (sheet.open || !balls.length) {
+    if (
+      exiting &&
+      (!balls.length ||
+        balls.every((b) => b.position.y - b.circleRadius > arena.clientHeight))
+    ) {
+      exiting();
+      return;
+    }
+    if ((sheet.open && !exiting) || !balls.length) {
       last = now;
       return;
     }
@@ -498,7 +772,14 @@ function simulateSkills(arena, items, gravity) {
       previousGravity = { ...gravity };
       balls.forEach((b) => Sleeping.set(b, false));
     }
-    Object.assign(engine.gravity, gravity);
+    if (entering && balls.every((b) => b.position.y >= b.circleRadius - 1)) {
+      entering = false;
+      Composite.add(engine.world, ceiling);
+    }
+    Object.assign(
+      engine.gravity,
+      exiting ? { x: 0, y: 4 } : entering ? { x: 0, y: 1.75 } : gravity,
+    );
     if (!drag && balls.every((b) => b.isSleeping)) {
       last = now;
       return;
@@ -576,22 +857,44 @@ function simulateSkills(arena, items, gravity) {
   function cancelClick(e) {
     e.stopImmediatePropagation();
   }
-  const observer = new ResizeObserver(reset);
+  let size;
+  const resize = () => {
+    const bounds = arena.clientWidth + "x" + arena.clientHeight;
+    if (bounds === size) return;
+    size = bounds;
+    reset();
+  };
+  resize();
+  const observer = new ResizeObserver(resize);
   observer.observe(arena);
   frame = requestAnimationFrame(tick);
-  return () => {
-    observer.disconnect();
-    cancelAnimationFrame(frame);
-    Engine.clear(engine);
-    items.forEach((btn) => {
-      btn.onpointerdown =
-        btn.onpointermove =
-        btn.onpointerup =
-        btn.onpointercancel =
-        btn.onlostpointercapture =
-          null;
-      btn.style.removeProperty("transform");
-      btn.classList.remove("held");
-    });
+  return {
+    release(done) {
+      exiting = done;
+      drag = null;
+      if (floor) Composite.remove(engine.world, floor);
+      balls.forEach((ball) => {
+        Sleeping.set(ball, false);
+        Body.setVelocity(ball, {
+          x: ball.velocity.x * 0.25,
+          y: 5 + Math.random() * 4,
+        });
+      });
+    },
+    stop() {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      Engine.clear(engine);
+      items.forEach((btn) => {
+        btn.onpointerdown =
+          btn.onpointermove =
+          btn.onpointerup =
+          btn.onpointercancel =
+          btn.onlostpointercapture =
+            null;
+        btn.style.removeProperty("transform");
+        btn.classList.remove("held");
+      });
+    },
   };
 }
