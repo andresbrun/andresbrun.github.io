@@ -75,6 +75,8 @@ input {
 }
 .phone {
   --safe-top: 52px;
+  --tab-offset: max(15px, env(safe-area-inset-bottom, 0px));
+  --bottom-fade: calc(100px + var(--tab-offset));
   position: relative;
   isolation: isolate;
   width: 404px;
@@ -116,7 +118,7 @@ input {
 main {
   height: 100%;
   overflow: auto;
-  padding: 0 5% calc(110px + env(safe-area-inset-bottom));
+  padding: 0 5% var(--bottom-fade);
   scrollbar-width: none;
   outline: none;
   overscroll-behavior: contain;
@@ -210,9 +212,24 @@ h2 {
   border-radius: 50%;
   font-weight: 700;
 }
+/* Fade scrolling content behind the pill without intercepting swipes. */
+.phone::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--bottom-fade);
+  z-index: 1;
+  pointer-events: none;
+  background: rgb(var(--panel) / max(76%, var(--opacity)));
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  mask-image: linear-gradient(transparent, black 44px);
+  -webkit-mask-image: linear-gradient(transparent, black 44px);
+}
 .tabs {
   position: absolute;
-  bottom: max(15px, env(safe-area-inset-bottom));
+  z-index: 1;
+  bottom: var(--tab-offset);
   left: 4%;
   width: 92%;
   display: flex;
@@ -450,7 +467,7 @@ dialog p {
   text-shadow: 0 1px 5px #090b16;
 }
 .night main {
-  scroll-padding-block: calc(64px + var(--safe-top)) 112px;
+  scroll-padding-block: calc(64px + var(--safe-top)) var(--bottom-fade);
 }
 .night .glass {
   background: rgb(22 24 33 / max(56%, var(--opacity)));
