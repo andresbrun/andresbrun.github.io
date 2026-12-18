@@ -1,0 +1,435 @@
+const $ = (s) => document.querySelector(s);
+loadMadridTheme();
+let glassOpacity = 74;
+const linnetIcon =
+  '<img class="emblem linnet" alt="" src="assets/linnet-icon.webp">';
+const portrait =
+  '<img class="portrait" src="assets/andres-brun-portrait.webp" alt="Andrés Brun">';
+const paths = [
+  "M3 10 12 3l9 7v10H15v-7H9v7H3Z",
+  "M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z",
+  "M12 3a9 9 0 1 0 .01 0M12 7v6l4 2",
+  "M12 3a4 4 0 1 0 .01 0M4 21a8 7 0 0 1 16 0Z",
+];
+const icon = (i) =>
+  `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[i]}"/></svg>`;
+const titles = ["Home", "Projects", "Career", "Profile"];
+$(".tabs").innerHTML = titles
+  .map((text, i) => `<button data-tab="${i}">${icon(i)}${text}</button>`)
+  .join("");
+const gh = "https://github.com/andresbrun";
+const apps = "https://apps.apple.com/";
+const projects = [
+  [
+    "Linnet",
+    "Personal app",
+    "I built Linnet to keep track of birthdays and follow up with friends. Its widget and Share Extension use shared SwiftData storage and private CloudKit sync.",
+    apps + "app/linnet/id6760221771",
+    "View on the App Store",
+    "#137565",
+  ],
+  [
+    "Cabify",
+    "Release engineering",
+    "I helped move builds to Bitrise and integrated it with self-hosted GitLab. During the migration, builds became about 35% shorter and success rates exceeded 95%. Parallel tests and nightly builds supported weekly releases.",
+    "https://tech.cabify.com/blog/engineering/gitlab-bitrise-together-but-not-mixed.html",
+    "Read my engineering article",
+    "#6542c3",
+  ],
+  [
+    "Super",
+    "Core Native",
+    "I migrated 60% of an iOS codebase of over a million lines to Swift 6. On Core Native, I work on performance, stability and the tools developers use across markets.",
+    apps + "ro/app/superbet-sports-betting/id1314878525",
+    "View Superbet on the App Store",
+    "#b12d42",
+  ],
+  repository(
+    "ABCustomUINavigationController",
+    491,
+    "Custom navigation transitions for UIKit, including cube, flip and pixel effects.",
+    "#2359ac",
+  ),
+  repository(
+    "ABFullScrollViewController",
+    366,
+    "A UIKit controller that hides the header as you scroll to make more room for content.",
+    "#965120",
+  ),
+  [
+    "Fever",
+    "Event discovery",
+    "I built native features for event discovery and used A/B tests to evaluate changes.",
+    apps + "es/app/fever-ocio-y-eventos/id497702817",
+    "View on the App Store",
+    "#275478",
+  ],
+  [
+    "Job&Talent",
+    "Job search",
+    "I built iOS features to help job seekers finish the hiring process.",
+    apps + "es/app/job-talent/id665060895",
+    "View on the App Store",
+    "#5850aa",
+  ],
+  [
+    "Aplazame",
+    "Payments",
+    "I built the first version of the native iOS checkout SDK.",
+    "https://aplazame.com/en/docs/api/sdk-ios/",
+    "Read the SDK documentation",
+    "#256775",
+  ],
+  repository(
+    "ABFillButton",
+    48,
+    "A UIButton subclass that shows a percentage by filling the button.",
+    "#127463",
+  ),
+  repository(
+    "ABMSoundCloudAPI",
+    48,
+    "An iOS client for OAuth 2.0 authentication and basic SoundCloud API operations.",
+    "#a53f22",
+  ),
+];
+function repository(name, stars, description, color) {
+  return [
+    name,
+    stars + " ★ · Open source",
+    description,
+    gh + "/" + name,
+    "View on GitHub",
+    color,
+  ];
+}
+function projectTitle(i) {
+  const [name, , , url] = projects[i];
+  return url.startsWith(gh + "/")
+    ? name.replace(/(Navigation|Scroll|Sound)/, "<wbr>$1")
+    : name;
+}
+const screens = [
+  "01_today",
+  "02_event_detail",
+  "03_people",
+  "04_person_suggestions",
+  "05_connections",
+];
+const main = $("main"),
+  sheet = $("dialog");
+const link = (url, title) =>
+  `<a class="out" href="${url}" target="_blank" rel="noopener">${title} ↗</a>`;
+const row = (i) =>
+  `<button class="row" data-id="${i}">${i === 0 ? linnetIcon : `<b style="background:${projects[i][5]}">${projects[i][3].startsWith(gh + "/") ? "&lt;/&gt;" : projects[i][0][0]}</b>`}<span>${projectTitle(i)}<small>${projects[i][1]}</small></span>›</button>`;
+function openSheet() {
+  sheet.show();
+  main.inert = $(".tabs").inert = true;
+  $(".phone").classList.add("presented");
+  $(".close").focus();
+}
+sheet.onclose = () => {
+  main.inert = $(".tabs").inert = false;
+  $(".phone").classList.remove("presented");
+};
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && sheet.open) sheet.close();
+});
+function detail(i) {
+  const [, tag, copy, url, label] = projects[i];
+  sheet.innerHTML =
+    `<button class="close" aria-label="Close">×</button>${i === 0 ? linnetIcon : ""}<small>${tag}</small><h2 id="heading">${projectTitle(i)}</h2><p>${copy}</p>${link(url, label)}` +
+    (i === 0
+      ? `<div class="tour">${screens.map((s) => `<img alt="Linnet ${s.slice(3).replaceAll("_", " ")}" src="assets/${s}.webp">`).join("")}</div>`
+      : i === 1
+        ? link(
+            "https://bitrise.io/customer-stories/cabify",
+            "Read the Bitrise case study",
+          )
+        : "");
+  openSheet();
+  sheet.scrollTop = 0;
+}
+const clock = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Europe/Madrid",
+});
+function show(tab) {
+  document
+    .querySelectorAll(".tabs button")
+    .forEach((el, i) =>
+      el.setAttribute("aria-current", tab === i ? "page" : "false"),
+    );
+
+  const heading = !tab
+    ? '<div class="time">Madrid, Spain · <strong>' +
+      clock.format(new Date()) +
+      "</strong></div><h1>Andrés Brun</h1>"
+    : `<small>Andrés Brun</small><h1>${titles[tab]}</h1>`;
+  main.innerHTML =
+    `<header><div>${heading}</div><button class="glass" aria-label="Portfolio settings" id="settings">•••</button></header>` +
+    [madridHome, madridProjects, madridCareer, madridProfile][tab]();
+  main.scrollTop = 0;
+}
+document.onclick = (e) => {
+  const b = e.target.closest("button");
+  if (e.target === $(".phone") || b?.classList.contains("close")) sheet.close();
+  if (!b) return;
+  if (b.dataset.tab) show(+b.dataset.tab);
+  if (b.dataset.employer) {
+    const job = document.getElementById("role-" + b.dataset.employer);
+    job.focus({ preventScroll: true });
+    job.scrollIntoView({ block: "start" });
+  }
+  if (b.dataset.id) detail(+b.dataset.id);
+  if (b.id === "settings") {
+    sheet.innerHTML = `<button class="close" aria-label="Close">×</button><h2 id="heading">Appearance</h2>${madridThemeControls()}<label>Glass opacity <input type="range" min="38" max="100" value="${glassOpacity}"></label>`;
+    const range = $('dialog input[type="range"]');
+    sheet.scrollTop = 0;
+    range.oninput = () => {
+      glassOpacity = range.value;
+      document.body.style.setProperty("--opacity", glassOpacity + "%");
+    };
+    openSheet();
+  }
+};
+// Madrid at Night only. Roles within a company can overlap.
+const employers = [
+  [
+    "super",
+    "Super",
+    "Sports betting and digital entertainment",
+    [
+      [
+        "Senior Software Engineer (iOS Specialist)",
+        "Jun 2026 – Present",
+        "On Core Native, I improve app performance, stability and developer tools across markets. I migrated 60% of a codebase of over a million lines to Swift 6 and redesigned our guild meetings for 36 iOS developers.",
+      ],
+    ],
+  ],
+  [
+    "cabify",
+    "Cabify",
+    "Ride hailing and urban mobility",
+    [
+      [
+        "Staff iOS Developer",
+        "Jul 2022 – Jun 2026",
+        "I led the move to Swift 6 across the entire iOS codebase and the migration of 80% of views from UIKit to SwiftUI. I also helped teams adopt reusable AI coding workflows.",
+      ],
+      [
+        "Engineering Manager",
+        "Mar 2019 – Jan 2024",
+        "I managed two teams, coached engineers on career development and set delivery priorities with product managers.",
+      ],
+      [
+        "Senior iOS Developer",
+        "Jul 2018 – Mar 2019",
+        "I joined the iOS team to build native features for Cabify.",
+      ],
+    ],
+  ],
+  [
+    "feverup",
+    "Fever",
+    "Live events and ticketing",
+    [
+      [
+        "Senior iOS Developer",
+        "Jan 2017 – Jun 2018",
+        "I built iOS features and ran A/B tests to see how changes affected the experience of finding events.",
+      ],
+    ],
+  ],
+  [
+    "job",
+    "Job&Talent",
+    "Hiring and workforce management",
+    [
+      [
+        "Senior iOS Developer",
+        "Sep 2016 – Dec 2016",
+        "I worked on an 11-person iOS team to help more job seekers complete the hiring process.",
+      ],
+    ],
+  ],
+  [
+    "wimdu",
+    "Wimdu",
+    "Vacation rentals",
+    [
+      [
+        "iOS Team Lead",
+        "Jul 2015 – Aug 2016",
+        "I led development of the guest app, maintained the host app and helped shape the design of both.",
+      ],
+      [
+        "Experienced iOS Developer",
+        "Jan 2015 – Jun 2015",
+        "I built the guest and host apps with a three-person international team in Berlin.",
+      ],
+    ],
+  ],
+  [
+    "quandoo",
+    "Quandoo",
+    "Restaurant reservations",
+    [
+      [
+        "iOS Developer",
+        "Mar 2014 – Jan 2015",
+        "I took ownership of the iOS booking app in Berlin and used product analytics to decide what to improve.",
+      ],
+    ],
+  ],
+  [
+    "uspeak",
+    "uSpeak Ltd.",
+    "Language learning",
+    [
+      [
+        "iOS Developer",
+        "Apr 2013 – Mar 2014",
+        "I developed a language-learning app with the Android and backend teams, using unit tests and learner feedback to guide changes.",
+      ],
+    ],
+  ],
+  [
+    "mobivery",
+    "Mobivery",
+    "Mobile app development",
+    [
+      [
+        "iOS/Android Developer",
+        "Dec 2011 – Apr 2013",
+        "I contributed to more than ten apps across iOS, Android and backend development.",
+      ],
+    ],
+  ],
+  [
+    "vass",
+    "VASS",
+    "Technology consulting",
+    [
+      [
+        "Software Developer",
+        "Oct 2011 – Nov 2011",
+        "I maintained the Movistar website using Spring.",
+      ],
+    ],
+  ],
+  [
+    "ugr",
+    "University of Granada",
+    "Higher education and research",
+    [
+      [
+        "Internship",
+        "Mar 2011 – Dec 2011",
+        "I designed and built a database for the Faculty of Fine Arts using MySQL and Joomla.",
+      ],
+    ],
+  ],
+];
+function employerIcon(id) {
+  return id === "uspeak"
+    ? '<b class="speech" aria-hidden="true">uS</b>'
+    : `<img class="emblem" alt="" src="assets/employers/${id}.png">`;
+}
+function madridHome() {
+  return `<div class="widgets">
+    <button class="glass wide intro" data-tab="3">${portrait}<span>Senior iOS Engineer<small>iOS since 2011 · Swift Concurrency</small></span>›</button>
+    <button class="glass metric" data-tab="2" data-employer="cabify">Cabify<strong>80%</strong>of views moved from UIKit to SwiftUI</button>
+    <button class="glass metric" data-id="1">Cabify<strong>~35%</strong>shorter builds with Bitrise</button>
+    <button class="glass wide" data-id="2">${employerIcon("super")}<span>Mobile platform<small>Migrated 60% of Super’s 1M+ line codebase to Swift 6</small></span>›</button>
+    <button class="glass wide" data-id="0">${linnetIcon}<span>Linnet · Independent app<small>Shipped on iPhone, iPad, Mac and Apple Watch</small></span>›</button>
+    <button class="glass wide" data-tab="2" data-employer="cabify">${icon(3)}<span>Technical leadership<small>Staff iOS developer and manager of two teams at Cabify</small></span>›</button>
+  </div>`;
+}
+function madridProjects() {
+  return [
+    ["Personal Project", [0]],
+    ["Professional Apps", [2, 1, 5, 6, 7]],
+    ["Open Projects", [3, 4, 8, 9]],
+  ]
+    .map(
+      ([title, items]) =>
+        `<h2 class="section">${title}</h2><div class="group">${items
+          .map((i) => {
+            const id = { 1: "cabify", 2: "super", 5: "feverup", 6: "job" }[i];
+            return id
+              ? `<button class="row" data-id="${i}">${employerIcon(id)}<span>${projectTitle(i)}<small>${projects[i][1]}</small></span>›</button>`
+              : row(i);
+          })
+          .join("")}</div>`,
+    )
+    .join("");
+}
+function madridCareer() {
+  return employers
+    .map(
+      ([
+        id,
+        name,
+        sector,
+        roles,
+      ]) => `<article class="job" id="role-${id}" tabindex="-1">
+    <div class="employer">${employerIcon(id)}<div><h2>${name}</h2><small>${sector}</small></div></div>
+    ${roles.map(([role, dates, text]) => `<section><h3>${role}</h3><small>${dates}</small><p>${text}</p></section>`).join("")}
+    ${id === "cabify" ? '<button class="more" data-id="1">Explore the CI/CD work ›</button>' : ""}
+    </article>`,
+    )
+    .join("");
+}
+function madridProfile() {
+  return `<section class="bio">${portrait}<h2>Andrés Brun Moreno</h2>iOS &amp; Mobile Platform Engineer<p>Madrid, Spain</p></section>
+ <article class="about"><h2>What I enjoy</h2><p>I love figuring out where people get stuck and designing interactions that make the next step feel obvious. I get just as much joy from helping other teams build interfaces that delight their users.</p>
+ <h2>Apple platforms</h2><p>Since 2011, I’ve shipped many iOS apps and maintained apps on a weekly release schedule. I specialize in Swift 6, SwiftUI, UIKit and Swift Concurrency, and I’ve built apps for iPhone, iPad, Mac and Apple Watch.</p>
+ <h2>Engineering teams</h2><p>I mentor engineers, help teams migrate from UIKit to SwiftUI and make builds faster. I also write reusable instructions for AI coding agents and define what they can do safely.</p></article>
+ ${link("https://www.linkedin.com/in/abrunm/", "Get in touch on LinkedIn")}${link(gh, "Browse my GitHub")}`;
+}
+
+function loadMadridTheme() {
+  let theme = "dark";
+  try {
+    if (localStorage.getItem("portfolio-appearance") === "light")
+      theme = "light";
+  } catch {
+    /* Keep dark mode when storage is disabled. */
+  }
+  applyTheme(theme);
+  $("dialog").addEventListener("change", (event) => {
+    const control = event.target;
+    if (control.name !== "madrid-theme") return;
+    applyTheme(control.value);
+    try {
+      localStorage.setItem("portfolio-appearance", control.value);
+    } catch {
+      /* The choice still applies on this page. */
+    }
+  });
+}
+
+function madridThemeControls() {
+  return `<fieldset class="modes"><legend>Madrid theme</legend>
+    ${["light", "dark"]
+      .map(
+        (mode) => `<label>
+    <input type="radio" name="madrid-theme" value="${mode}" ${document.body.dataset.appearance === mode ? "checked" : ""}>
+    <span>${mode === "light" ? "Light" : "Dark"}</span></label>`,
+      )
+      .join("")}
+  </fieldset>`;
+}
+
+function applyTheme(mode) {
+  document.body.dataset.appearance = mode;
+  $('meta[name="theme-color"]').content =
+    mode === "dark" ? "#12161e" : "#eeeef6";
+}
+show(0);
+setInterval(() => {
+  if ($(".time strong"))
+    $(".time strong").textContent = clock.format(new Date());
+}, 10000);
