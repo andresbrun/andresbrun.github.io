@@ -4,55 +4,50 @@ const skills = [
     "Swift",
     2,
     17,
-    "I lead Swift migrations in large, actively maintained iOS apps.",
+    "I’ve used Swift since its first release and shipped more than six apps written entirely in Swift.",
     [
       [
-        "Cabify",
-        "I set the migration strategy and engineering guidelines. We moved the entire iOS codebase to Swift 6.",
+        "Across Apple platforms",
+        "My most recent independent app, Linnet, runs on iPhone, iPad, Mac and Apple Watch.",
       ],
       [
-        "Super",
-        "I migrated 60% of a codebase with over a million lines to Swift 6 as part of the Core Native team.",
+        "At scale",
+        "I’ve also worked on large Swift codebases at Cabify and Super, from app architecture to shared iOS foundations.",
       ],
     ],
-    2,
-    ["Swift 6 Concurrency", "Architecture"],
+    0,
+    ["SwiftUI", "Swift 6 Concurrency"],
   ],
   [
     "CI/CD",
     1,
     200,
-    "I helped keep Cabify’s iOS releases on a weekly schedule.",
+    "I led the move from releasing Cabify’s iOS app every three to four weeks to shipping every week.",
     [
       [
-        "Build pipeline",
-        "I co-developed the connection between self-hosted GitLab and Bitrise using short-lived credentials and parallel tests.",
+        "From manual QA to automated tests",
+        "I worked with the QA team to move manual regression checks into CI using Appium. We automated builds for every merge request and distributed daily betas for internal feedback.",
       ],
       [
-        "Release feedback",
-        "Builds became about 35% shorter, with a success rate above 95%. The pipeline took 25 minutes from merge request to deployment decision.",
+        "25 minutes to a release decision",
+        "We ran tests in parallel. Within 25 minutes of opening a merge request, engineers knew whether the change was ready to deploy. The move to Bitrise shortened builds by about 35%, with a success rate above 95%.",
+      ],
+      [
+        "Secure builds",
+        "I co-developed the integration between our self-hosted GitLab and Bitrise. Short-lived credentials limited how long each build could access the code.",
       ],
     ],
     1,
-    ["Team Management", "Architecture"],
+    ["Tuist", "Developer Experience"],
   ],
   [
     "Combine",
     0,
     224,
-    "I use Combine to connect streams of changing values to the interface.",
-    [
-      [
-        "A search field",
-        "A publisher can emit a value for every keystroke. Removing duplicate values and waiting for a pause avoids sending a request for every edit.",
-      ],
-      [
-        "Managing subscriptions",
-        "I keep the subscription with the object that owns it and deliver UI changes on the main thread.",
-      ],
-    ],
-    null,
-    ["RxSwift", "async/await"],
+    "At Super, we rely heavily on Combine across our iOS apps.",
+    [],
+    2,
+    ["async/await", "RxSwift"],
   ],
   [
     "AI Workflows",
@@ -94,37 +89,32 @@ const skills = [
     "Tuist",
     0,
     302,
-    "I use Tuist to describe Linnet’s Apple platform targets in Swift.",
+    "I led the migration from XcodeGen to Tuist for Cabify’s iOS app, with over 400,000 lines of code across 30+ modules.",
     [
       [
-        "Project setup",
-        "The project manifest defines the app and its companion targets, including the widget and Share Extension.",
+        "Keeping releases on schedule",
+        "I ran both systems in parallel for two months. Engineers used Tuist locally while CI continued to build releases with XcodeGen. I wrote scripts to keep both configurations in sync.",
       ],
       [
-        "Platform support",
-        "Linnet ships on iPhone, iPad, Mac through Mac Catalyst, and Apple Watch.",
+        "Faster feedback",
+        "With Tuist’s caching, local builds were 50% faster and merge request pipelines were 40% faster.",
+      ],
+      [
+        "Annual savings",
+        "For our six-person iOS team, we estimated savings of 192 developer hours and 960 hours of CI time per year.",
       ],
     ],
-    0,
-    ["Swift", "Architecture"],
+    1,
+    ["CI/CD", "Developer Experience"],
   ],
   [
     "RxSwift",
     0,
     165,
-    "I use RxSwift to express how an interface reacts to multiple sources of change.",
-    [
-      [
-        "A form example",
-        "Combining the latest values from several fields lets a form decide when to enable its Save button.",
-      ],
-      [
-        "View lifecycle",
-        "A dispose bag ties subscriptions to the lifetime of the screen. For reusable cells, I reset it when a cell gets new content.",
-      ],
-    ],
+    "For many years, RxSwift was the main framework we used at Cabify for reactive programming and asynchronous work.",
+    [],
     null,
-    ["Combine", "UIKit"],
+    ["async/await", "Combine"],
   ],
   [
     "Team Management",
@@ -184,55 +174,51 @@ const skills = [
     "TCA",
     0,
     339,
-    "I’m interested in how The Composable Architecture makes feature behavior easier to test.",
+    "I led my team’s adoption of The Composable Architecture (TCA) at Cabify. It became our standard architecture for SwiftUI features.",
     [
       [
-        "State and actions",
-        "In a reminder editor, typing a date and tapping Save are separate actions. The reducer describes how each one changes the screen’s state.",
-      ],
-      [
-        "A test I’d write",
-        "If saving fails, the user should see an error and keep the date they entered. A test can check both outcomes without contacting a server.",
+        "A shared approach",
+        "TCA gave us a consistent way to organize features into modules and manage state across SwiftUI screens.",
       ],
     ],
     null,
-    ["Architecture", "SwiftUI"],
+    ["SwiftUI", "Architecture"],
   ],
   [
     "Swift 6 Concurrency",
     1,
     214,
-    "During a Swift 6 migration, I look at which parts of an app share mutable state and how to keep that access safe.",
+    "I led Cabify’s adoption of Swift 6’s concurrency model and now lead the migration at Super.",
     [
       [
-        "Isolation",
-        "I use the main actor for UI state. An actor can protect shared mutable data, such as a cache, when several tasks need it.",
+        "Cabify · 100%",
+        "We completed the migration across the entire iOS codebase.",
       ],
       [
-        "Migration experience",
-        "I led Cabify’s move to Swift 6 and migrated 60% of Super’s iOS codebase. Concurrency checks help identify data races during that work.",
+        "Super · 60%",
+        "We’ve migrated 60% of an iOS codebase with more than a million lines of code.",
       ],
     ],
-    null,
+    2,
     ["Swift", "async/await"],
   ],
   [
     "async/await",
     1,
     189,
-    "I use async/await to make asynchronous code easier to follow and keep interfaces responsive.",
+    "At Cabify, async/await became our standard for asynchronous work.",
     [
       [
-        "A UI example",
-        "When a search changes, I want the newest query to own the results. A slower response to an earlier query shouldn’t replace them.",
+        "Cabify",
+        "I led the transition from RxSwift to async/await where it simplified the code. We kept RxSwift where reactive streams were still a better fit.",
       ],
       [
-        "How I’d handle it",
-        "Cancel the previous task, check for cancellation before showing results and update the interface on the main actor.",
+        "Super",
+        "I’m applying the same judgment at Super as we adopt Swift 6 concurrency alongside Combine.",
       ],
     ],
     null,
-    ["Swift 6 Concurrency", "Combine"],
+    ["RxSwift", "Swift 6 Concurrency", "Combine"],
   ],
   [
     "Product Thinking",
@@ -486,7 +472,7 @@ function mountSkills(root) {
       <h2 id="heading">${name}</h2>
       <div class="skill-level">${levels[level]}</div>
       <p class="summary">${summary}</p>
-      <div class="evidence">${sections.map(([title, text]) => `<section><h3>${title}</h3><p>${text}</p></section>`).join("")}</div>
+      ${sections.length ? `<div class="evidence">${sections.map(([title, text]) => `<section><h3>${title}</h3><p>${text}</p></section>`).join("")}</div>` : ""}
       ${project === null ? "" : `<button class="out">Explore ${projects[project][0]} ›</button>`}
       <h3>Related skills</h3>
       <div class="related">${related.map((skill) => `<button>${skill} ›</button>`).join("")}</div>
