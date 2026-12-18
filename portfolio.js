@@ -36,7 +36,7 @@ const projects = [
   [
     "Cabify",
     "Ride hailing and urban mobility",
-    "I helped move builds to Bitrise and integrated it with self-hosted GitLab. During the migration, builds became about 35% shorter and success rates exceeded 95%. Parallel tests and nightly builds supported weekly releases.",
+    "I helped migrate iOS builds to Bitrise and integrate it with our self-hosted GitLab. Builds took about 35% less time and more than 95% succeeded. Parallel tests and nightly builds supported weekly releases.",
     "https://tech.cabify.com/blog/engineering/gitlab-bitrise-together-but-not-mixed.html",
     "Read my engineering article",
     "#6542c3",
@@ -97,6 +97,14 @@ const projects = [
     "An iOS client for OAuth 2.0 authentication and basic SoundCloud API operations.",
     "#a53f22",
   ),
+  [
+    "Madrid at Night",
+    "This portfolio · HTML, CSS & JavaScript",
+    "I built this site to bring iOS interactions to the web. Explore the code behind the Career Time Machine, the Dynamic Island and the Skills Playground, where Matter.js handles gravity and collisions.",
+    gh + "/madrid-at-night",
+    "View on GitHub",
+    "#344468",
+  ],
 ];
 function repository(name, stars, description, color) {
   return [
@@ -129,7 +137,7 @@ const row = (i) =>
   `<button class="row" data-id="${i}">${i === 0 ? linnetIcon : `<b style="background:${projects[i][5]}">${projects[i][3].startsWith(gh + "/") ? "&lt;/&gt;" : projects[i][0][0]}</b>`}<span>${projectTitle(i)}<small>${projects[i][1]}</small></span>›</button>`;
 function openSheet() {
   if (!sheet.open) sheet.show();
-  main.inert = $(".tabs").inert = true;
+  main.inert = $(".tabs").inert = $(".island").inert = true;
   $(".phone").classList.add("presented");
   $(".close").focus();
 }
@@ -154,7 +162,7 @@ async function dismissSheet() {
   sheet.classList.remove("closing");
 }
 sheet.onclose = () => {
-  main.inert = $(".tabs").inert = false;
+  main.inert = $(".tabs").inert = $(".island").inert = false;
   $(".phone").classList.remove("presented");
 };
 document.addEventListener("keydown", (e) => {
@@ -162,8 +170,13 @@ document.addEventListener("keydown", (e) => {
 });
 function detail(i) {
   const [, tag, copy, url, label] = projects[i];
+  const story = i === 1
+    ? `<div class="ci-story"><h3>Could we run iOS CI/CD in-house?</h3>
+       <p>I led the investigation, mapped out the architecture and wrote the plan for a proof of concept. We tested how to manage our own Mac build machines and confirmed that running the pipeline in-house was technically feasible.</p>
+       <h3>Weekly releases with Bitrise</h3><p>${copy}</p></div>`
+    : `<p>${copy}</p>`;
   sheet.innerHTML =
-    `<button class="close" aria-label="Close">×</button>${i === 0 ? linnetIcon : ""}<small>${tag}</small><h2 id="heading">${projectTitle(i)}</h2><p>${copy}</p>${link(url, label)}` +
+    `<button class="close" aria-label="Close">×</button>${i === 0 ? linnetIcon : ""}<small>${tag}</small><h2 id="heading">${projectTitle(i)}</h2>${story}${link(url, label)}` +
     (i === 0
       ? `<div class="tour">${screens.map((s) => `<img alt="Linnet ${s.slice(3).replaceAll("_", " ")}" src="assets/${s}.webp">`).join("")}</div>`
       : i === 1
@@ -373,7 +386,7 @@ const employers = [
       [
         "Experienced iOS Developer",
         "Jan 2015 – Jun 2015",
-        "I built the guest and host apps with a three-person international team in Berlin.",
+        "I built the guest and host apps with a three-person international team.",
       ],
     ],
   ],
@@ -385,7 +398,7 @@ const employers = [
       [
         "iOS Developer",
         "Mar 2014 – Jan 2015",
-        "I took ownership of the iOS booking app in Berlin and used product analytics to decide what to improve.",
+        "I took ownership of the iOS booking app and used product analytics to decide what to improve.",
       ],
     ],
   ],
@@ -438,6 +451,21 @@ const employers = [
     ],
   ],
 ];
+const locations = {
+  super: "Madrid, Spain",
+  cabify: "Madrid, Spain",
+  feverup: "Madrid, Spain",
+  job: "Madrid, Spain",
+  wimdu: "Berlin, Germany",
+  quandoo: "Berlin, Germany",
+  uspeak: "Madrid, Spain",
+  mobivery: "Madrid, Spain",
+  vass: "San Sebastián de los Reyes, Spain",
+  ugr: "Granada, Spain",
+};
+function roleLocation(id) {
+  return `<span class="role-location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>${locations[id]}</span>`;
+}
 function employerIcon(id) {
   return id === "uspeak"
     ? '<b class="speech" aria-hidden="true">uS</b>'
@@ -457,7 +485,7 @@ function madridProjects() {
   return [
     ["Personal Project", [0]],
     ["Professional Apps", [2, 1, 5, 6, 7]],
-    ["Open Projects", [3, 4, 8, 9]],
+    ["Open Projects", [3, 4, 10, 8, 9]],
   ]
     .map(
       ([title, items]) =>
@@ -533,7 +561,7 @@ function mountCareer() {
     <article class="job glass" inert>
       <div class="past-title" aria-hidden="true">${dates.slice(0, 8)} · ${name}</div>
       <div class="employer">${employerIcon(id)}<div><h2>${name}</h2><small>${dates}</small></div></div>
-      <section><h3>${role}</h3><p>${text}</p></section>
+      <section><h3>${role}</h3>${roleLocation(id)}<p>${text}</p></section>
       <button class="more" data-tab="2" data-employer="${id}">View in full career ›</button>
     </article>`,
     )
@@ -591,14 +619,14 @@ function careerList() {
         roles,
       ]) => `<article class="job glass" id="role-${id}" tabindex="-1">
     <div class="employer">${employerIcon(id)}<div><h2>${name}</h2><small>${sector}</small></div></div>
-    ${roles.map(([role, dates, text]) => `<section><h3>${role}</h3><small>${dates}</small><p>${text}</p></section>`).join("")}
+    ${roles.map(([role, dates, text]) => `<section><h3>${role}</h3><small>${dates}</small>${roleLocation(id)}<p>${text}</p></section>`).join("")}
     ${id === "cabify" ? '<button class="more" data-id="1">Explore the CI/CD work ›</button>' : ""}
     </article>`,
     )
     .join("");
 }
 function madridProfile() {
-  return `<section class="bio glass">${portrait}<h2>Andrés Brun Moreno</h2>iOS &amp; Mobile Platform Engineer<p>Madrid, Spain</p></section>
+  return `<section class="bio glass">${portrait}<h2>Andrés Brun Moreno</h2>iOS &amp; Mobile Platform Engineer<p>Based in Madrid · Previously in Berlin</p></section>
  <article class="about glass"><h2>What I enjoy</h2><p>I love figuring out where people get stuck and designing interactions that make the next step feel obvious. I get just as much joy from helping other teams build interfaces that delight their users.</p>
  <h2>Apple platforms</h2><p>Since 2011, I’ve shipped many iOS apps and maintained apps on a weekly release schedule. I specialize in SwiftUI, UIKit and Swift 6 Concurrency, and I’ve built apps for iPhone, iPad, Mac and Apple Watch.</p>
  <h2>Engineering teams</h2><p>I mentor engineers, help teams migrate from UIKit to SwiftUI and make builds faster. I also write reusable instructions for AI coding agents and define what they can do safely.</p></article>

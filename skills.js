@@ -503,8 +503,8 @@ function mountSkills(root) {
   const items = skills.map(([name, level, hue], i) => {
     const btn = document.createElement("button");
     btn.style.setProperty("--hue", hue);
-    btn.innerHTML = `<span>${name}</span><small>${levels[level]}</small>`;
-    btn.setAttribute("aria-label", name + ", " + levels[level]);
+    btn.innerHTML = `<span>${name}</span> <small>${levels[level]}</small>`;
+    btn.setAttribute("aria-label", name + " " + levels[level]);
     btn.onclick = () => {
       showSkill(i);
       sheet.addEventListener(

@@ -1029,3 +1029,27 @@ dialog label {
     padding: 14px;
   }
 }
+.role-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.role-location svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.ci-story h3 {
+  font-size: 17px;
+  margin: 18px 0 6px;
+}
+.ci-story p {
+  margin: 0 0 18px;
+  font-size: 15px;
+}
