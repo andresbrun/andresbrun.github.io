@@ -723,7 +723,9 @@ function simulateSkills(arena, items, entries, gravity) {
           (2 * r - 5) /
             Math.max(
               5.3,
-              ...entries[i][0].split(" ").map((word) => word.length * 0.59),
+              ...entries[i][0]
+                .split(" ")
+                .map((word) => word.length * (word.includes("M") ? 0.7 : 0.61)),
             ),
         ) + "px",
       );
