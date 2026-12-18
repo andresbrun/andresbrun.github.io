@@ -1045,11 +1045,116 @@ dialog label {
   stroke: currentColor;
   stroke-width: 1.8;
 }
-.ci-story h3 {
+.case-study h3 {
   font-size: 17px;
   margin: 18px 0 6px;
 }
-.ci-story p {
+.case-study p {
   margin: 0 0 18px;
   font-size: 15px;
+}
+.home-intro {
+  grid-column: 1 / -1;
+  padding: 16px;
+  border-radius: 25px;
+}
+.night .home-intro .intro {
+  width: 100%;
+  padding: 0;
+  border-radius: 12px;
+}
+.home-intro p {
+  margin: 12px 0 14px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.home-actions {
+  display: flex;
+  gap: 8px;
+}
+.download,
+.night #quick-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 0 8px;
+  min-height: 44px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.download {
+  background: var(--accent);
+  color: var(--surface-text);
+}
+.bio .download {
+  margin-top: 12px;
+  padding-inline: 24px;
+}
+.night #quick-contact {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.copy-url {
+  min-height: 44px;
+  width: 100%;
+  color: var(--accent);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.island-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+.expanded .island-label {
+  display: none;
+}
+#layout.time-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: auto;
+  padding: 0 12px;
+  border-radius: 24px;
+  font-size: 13px;
+}
+#layout.time-toggle svg {
+  width: 19px;
+  margin: 0;
+}
+header.condensed .time-toggle span {
+  display: none;
+}
+.tabs.compact button[aria-current="page"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.tabs.compact button[aria-current="page"]::after {
+  content: "›";
+  font-size: 18px;
+  color: var(--accent);
+}
+.tabs.compact button svg {
+  margin: 0;
+}
+@container (max-width: 364px) {
+  #layout.time-toggle {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  #layout.time-toggle svg {
+    display: none;
+  }
+  header.condensed #layout.time-toggle svg {
+    display: block;
+  }
+}
+
+dialog:has(.case-study) .close {
+  position: sticky;
+  top: 0;
+  background: color-mix(in srgb, var(--surface) 92%, var(--fg));
 }

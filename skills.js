@@ -493,7 +493,10 @@ function mountSkills(root) {
         const backButton = document.createElement("button");
         backButton.className = "skill-back";
         backButton.textContent = "‹ " + name;
-        backButton.onclick = () => showSkill(index, history);
+        backButton.onclick = () => {
+          window.history.replaceState(null, "", "#skills");
+          showSkill(index, history);
+        };
         sheet.querySelector(".close").after(backButton);
       };
     if (!sheet.open) openSheet();

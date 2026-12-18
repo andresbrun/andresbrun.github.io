@@ -143,6 +143,13 @@ function openSheet() {
 }
 async function dismissSheet() {
   if (!sheet.open || sheet.classList.contains("closing")) return;
+  if (location.hash.startsWith("#projects/")) {
+    if (history.state?.from !== undefined) {
+      history.back();
+      return;
+    }
+    history.replaceState(null, "", tabHashes[currentTab]);
+  }
   sheet.classList.add("closing");
   if (!reducedMotion.matches) {
     const exit = sheet.animate(
@@ -168,23 +175,98 @@ sheet.onclose = () => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") dismissSheet();
 });
-function detail(i) {
+function projectStory(i, copy, launch) {
+  const section = (title, text) => `<h3>${title}</h3><p>${text}</p>`;
+  let story;
+  if (i === 1 && launch) {
+    story =
+      section(
+        "Five seconds before a rider could start",
+        "Cabify took about five seconds to open from a cold start. I profiled each request that blocked the first screen.",
+      ) +
+      section(
+        "What could wait?",
+        "I moved nonessential requests off the launch path. The app could use cached feature flags for the first screen and refresh them in the background.",
+      ) +
+      section(
+        "About two seconds faster",
+        "On the devices we measured, riders saw the first screen about two seconds sooner.",
+      );
+  } else if (i === 1) {
+    story =
+      section(
+        "From monthly to weekly releases",
+        "We released every three to four weeks. I helped the QA team move manual regression checks into CI with Appium. Parallel tests gave engineers a release decision in 25 minutes.",
+      ) +
+      section("Faster builds with Bitrise", copy) +
+      section(
+        "Could we run iOS CI/CD in-house?",
+        "I led the investigation, designed the architecture and planned a proof of concept. We tested how to manage our own Mac build machines and confirmed that running the pipeline in-house was technically feasible.",
+      );
+  } else if (i === 2) {
+    story =
+      section("Swift 6 across a million lines", copy) +
+      section(
+        "AI agents with clear limits",
+        "I test coding agents in my daily work and write instructions that distinguish edits they can make from decisions that need an engineer’s review.",
+      ) +
+      section(
+        "Sharing lessons across teams",
+        "Our iOS meetings relied on volunteers. I redesigned the format for 36 engineers, giving teams regular slots to share what they had learned.",
+      );
+  } else if (i === 0) {
+    story =
+      section(
+        "Beyond birthdays",
+        "I wanted a reminder to follow up after a conversation, too. I put recurring check-ins and birthdays in one place.",
+      ) +
+      section(
+        "One app, four platforms",
+        "I built and shipped Linnet for iPhone, iPad, Mac and Apple Watch. A widget and Share Extension use the same SwiftData store, with private iCloud sync.",
+      );
+  } else return `<p>${copy}</p>`;
+  return `<div class="case-study">${story}</div>`;
+}
+const tabHashes = titles.map((title) => "#" + title.toLowerCase());
+const projectHashes = projects.map(
+  ([name]) => "#projects/" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+);
+const launchHash = "#projects/cabify/launch";
+function detail(i, launch = false) {
   const [, tag, copy, url, label] = projects[i];
-  const story = i === 1
-    ? `<div class="ci-story"><h3>Could we run iOS CI/CD in-house?</h3>
-       <p>I led the investigation, mapped out the architecture and wrote the plan for a proof of concept. We tested how to manage our own Mac build machines and confirmed that running the pipeline in-house was technically feasible.</p>
-       <h3>Weekly releases with Bitrise</h3><p>${copy}</p></div>`
-    : `<p>${copy}</p>`;
+  const hash = launch ? launchHash : projectHashes[i];
+  if (location.hash !== hash) {
+    if (location.hash.startsWith("#projects/"))
+      history.replaceState(history.state, "", hash);
+    else history.pushState({ from: currentTab }, "", hash);
+  }
+  const story = projectStory(i, copy, launch);
+  const actions = launch
+    ? '<button data-id="1" class="out">Explore Cabify CI/CD ›</button>'
+    : link(url, label);
   sheet.innerHTML =
-    `<button class="close" aria-label="Close">×</button>${i === 0 ? linnetIcon : ""}<small>${tag}</small><h2 id="heading">${projectTitle(i)}</h2>${story}${link(url, label)}` +
+    `<button class="close" aria-label="Close">×</button>${i === 0 ? linnetIcon : ""}<small>${tag}</small><h2 id="heading">${projectTitle(i)}</h2>${story}${actions}` +
     (i === 0
       ? `<div class="tour">${screens.map((s) => `<img alt="Linnet ${s.slice(3).replaceAll("_", " ")}" src="assets/${s}.webp">`).join("")}</div>`
-      : i === 1
+      : i === 1 && !launch
         ? link(
             "https://bitrise.io/customer-stories/cabify",
             "Read the Bitrise case study",
           )
         : "");
+  const share = document.createElement("button");
+  share.className = "copy-url";
+  share.setAttribute("aria-live", "polite");
+  share.textContent = "Copy project link";
+  share.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      share.textContent = "Link copied";
+    } catch {
+      share.textContent = location.href;
+    }
+  };
+  sheet.append(share);
   openSheet();
   sheet.scrollTop = 0;
 }
@@ -199,7 +281,9 @@ function updateHeader() {
   const progress = reducedMotion.matches
     ? Number(main.scrollTop >= 32)
     : Math.min(1, Math.max(0, main.scrollTop / 48));
-  main.querySelector("header").style.setProperty("--collapse", progress);
+  const header = main.querySelector("header");
+  header.style.setProperty("--collapse", progress);
+  header.classList.toggle("condensed", progress > 0.35);
 }
 // Measure travel since the last change of direction, ignoring elastic overscroll.
 let lastY = 0;
@@ -294,14 +378,22 @@ document.onclick = (e) => {
     resetNavigation();
     return;
   }
-  if (b.dataset.tab) show(+b.dataset.tab, !!b.dataset.employer);
+  if (b.dataset.tab) {
+    const tab = Number(b.dataset.tab);
+    if (tab !== currentTab) history.pushState(null, "", tabHashes[tab]);
+    show(tab, !!b.dataset.employer);
+  }
   if (b.dataset.employer) {
     const job = document.getElementById("role-" + b.dataset.employer);
     job.focus({ preventScroll: true });
     job.scrollIntoView({ block: "start" });
     resetNavigation();
   }
-  if (b.dataset.id) detail(+b.dataset.id);
+  if (b.dataset.id) detail(+b.dataset.id, b.hasAttribute("data-launch"));
+  if (b.id === "quick-contact") {
+    contact.focus({ preventScroll: true });
+    setContact(true);
+  }
   if (b.id === "settings") {
     sheet.innerHTML = `<button class="close" aria-label="Close">×</button><h2 id="heading">Appearance</h2>${madridThemeControls()}<label>Glass opacity <input type="range" min="38" max="100" value="${glassOpacity}"></label>`;
     const range = $('dialog input[type="range"]');
@@ -471,14 +563,20 @@ function employerIcon(id) {
     ? '<b class="speech" aria-hidden="true">uS</b>'
     : `<img class="emblem" alt="" src="assets/employers/${id}.png">`;
 }
+const cvLink =
+  '<a class="download" href="assets/Andres-Brun-CV.pdf" download>Download CV ↓</a>';
 function madridHome() {
   return `<div class="widgets">
-    <button class="glass wide intro" data-tab="4">${portrait}<span>Senior iOS Engineer<small>iOS since 2011 · Swift 6 Concurrency</small></span>›</button>
-    <button class="glass metric" data-tab="2" data-employer="cabify">Cabify<strong>80%</strong>of views moved from UIKit to SwiftUI</button>
-    <button class="glass metric" data-id="1">Cabify<strong>~35%</strong>shorter builds with Bitrise</button>
-    <button class="glass wide" data-id="2">${employerIcon("super")}<span>Mobile platform<small>Migrated 60% of Super’s 1M+ line codebase to Swift 6</small></span>›</button>
-    <button class="glass wide" data-id="0">${linnetIcon}<span>Linnet · Independent app<small>Shipped on iPhone, iPad, Mac and Apple Watch</small></span>›</button>
-    <button class="glass wide" data-tab="2" data-employer="cabify">${icon(4)}<span>Technical leadership<small>Staff iOS developer and manager of two teams at Cabify</small></span>›</button>
+    <section class="glass home-intro">
+      <button class="wide intro" data-tab="4">${portrait}<span>iOS &amp; Mobile Product Engineer<small>Madrid &amp; Berlin · iOS since 2011</small></span>›</button>
+      <p>I test product ideas with real users and help iOS teams ship faster with AI agents and automated tests.</p>
+      <div class="home-actions">${cvLink}<button id="quick-contact">Get in touch</button></div>
+    </section>
+    <button class="glass metric" data-id="1" data-launch>Cabify<strong>~2 sec</strong>faster app launch for riders</button>
+    <button class="glass metric" data-id="1">Cabify<strong>~35%</strong>shorter builds for engineers</button>
+    <button class="glass wide" data-id="2">${employerIcon("super")}<span>Agentic AI &amp; team leadership<small>I set guardrails for coding agents and redesigned how 36 iOS engineers share knowledge.</small></span>›</button>
+    <button class="glass wide" data-id="0">${linnetIcon}<span>From idea to App Store<small>I built and shipped Linnet across four Apple platforms.</small></span>›</button>
+    <button class="glass wide" data-tab="2" data-employer="wimdu">${icon(2)}<span>Working in Berlin<small>From owning Quandoo’s booking app to leading iOS at Wimdu.</small></span>›</button>
   </div>`;
 }
 function madridProjects() {
@@ -530,6 +628,9 @@ function mountCareer() {
   toggle.innerHTML = allRoles
     ? '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v5l3 2"/></svg>'
     : '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h.5M4 12h.5M4 18h.5M9 6h11M9 12h11M9 18h11"/></svg>';
+  toggle.classList.toggle("time-toggle", allRoles);
+  if (allRoles)
+    toggle.insertAdjacentHTML("beforeend", "<span>Time Machine</span>");
   toggle.onclick = () => {
     allRoles = !allRoles;
     mountCareer();
@@ -626,7 +727,7 @@ function careerList() {
     .join("");
 }
 function madridProfile() {
-  return `<section class="bio glass">${portrait}<h2>Andrés Brun Moreno</h2>iOS &amp; Mobile Platform Engineer<p>Based in Madrid · Previously in Berlin</p></section>
+  return `<section class="bio glass">${portrait}<h2>Andrés Brun Moreno</h2>iOS &amp; Mobile Product Engineer<p>Based in Madrid · Previously in Berlin</p>${cvLink}</section>
  <article class="about glass"><h2>What I enjoy</h2><p>I love figuring out where people get stuck and designing interactions that make the next step feel obvious. I get just as much joy from helping other teams build interfaces that delight their users.</p>
  <h2>Apple platforms</h2><p>Since 2011, I’ve shipped many iOS apps and maintained apps on a weekly release schedule. I specialize in SwiftUI, UIKit and Swift 6 Concurrency, and I’ve built apps for iPhone, iPad, Mac and Apple Watch.</p>
  <h2>Engineering teams</h2><p>I mentor engineers, help teams migrate from UIKit to SwiftUI and make builds faster. I also write reusable instructions for AI coding agents and define what they can do safely.</p></article>
@@ -671,7 +772,20 @@ function applyTheme(mode) {
   $('meta[name="theme-color"]').content =
     mode === "dark" ? "#12161e" : "#eeeef6";
 }
-show(location.hash === "#skills" ? 3 : location.hash === "#career" ? 2 : 0);
+function readRoute() {
+  const hash = location.hash;
+  const launch = hash === launchHash;
+  const project = launch ? 1 : projectHashes.indexOf(hash);
+  const tab =
+    project >= 0
+      ? (history.state?.from ?? 1)
+      : Math.max(0, tabHashes.indexOf(hash));
+  if (tab !== currentTab) show(tab);
+  if (project >= 0) detail(project, launch);
+  else if (sheet.open) dismissSheet();
+}
+window.addEventListener("popstate", readRoute);
+readRoute();
 function updateMadridTime() {
   $(".island time").textContent = clock.format(new Date());
   if ($(".time strong"))
