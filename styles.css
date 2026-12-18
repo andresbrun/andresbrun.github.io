@@ -854,3 +854,135 @@ dialog label {
     from {opacity: 0; transform: translateY(-5px);}
   }
 }
+
+.segments.career-mode {
+  grid-template-columns: repeat(2, 1fr);
+}
+.segments.career-mode::before {
+  width: calc(50% - 4px);
+}
+.dial {
+  padding: 14px 18px 16px;
+  margin-bottom: 16px;
+  --gold: #ffe0b6;
+}
+[data-appearance="light"] .dial {
+  --gold: #783405;
+}
+.dial-top,
+.ends,
+.ruler {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dial-top {
+  text-align: center;
+}
+.dial-top button {
+  background: #8883;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 32px;
+  line-height: 38px;
+  padding-bottom: 5px;
+}
+.dial-top button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+#year {
+  font-size: clamp(44px, 14cqw, 60px);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+#counter {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ruler {
+  position: relative;
+  height: 44px;
+  padding: 0 10px;
+}
+.ruler i {
+  height: 17px;
+  width: 2px;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0.5;
+}
+.ruler i.selected {
+  height: 32px;
+  background: var(--gold);
+  opacity: 1;
+  box-shadow: 0 0 12px #ffbf7099;
+}
+#scrub {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  opacity: 0;
+}
+.ruler:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  border-radius: 8px;
+}
+.ends {
+  font-size: 12px;
+  font-weight: 600;
+}
+.deck {
+  position: relative;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+  margin-bottom: 32px;
+}
+.deck::before,
+.deck::after {
+  content: "";
+  position: absolute;
+  inset: 20px 4% -9px;
+  background: rgb(var(--panel) / 0.68);
+  border: 1px solid #fff3;
+  border-radius: 24px;
+  z-index: -1;
+}
+.deck::after {
+  inset: 30px 8% -17px;
+  opacity: 0.6;
+  z-index: -2;
+}
+.deck .job {
+  margin: 0;
+  padding: 20px;
+}
+.deck .job p {
+  line-height: 1.55;
+}
+.deck .more {
+  margin-top: 8px;
+}
+@media (max-height: 700px) {
+  .dial {
+    padding: 8px 14px 10px;
+    margin-bottom: 10px;
+  }
+  #year {
+    font-size: 32px;
+  }
+  #counter {
+    margin: 0;
+  }
+  .deck .job {
+    padding: 14px;
+  }
+}

@@ -247,6 +247,7 @@ function show(tab, jumpToJob = false) {
   disposeSkills = null;
   main.classList.toggle("playground", tab === 3);
   currentTab = tab;
+  if (tab === 2 && jumpToJob) allRoles = true;
   document
     .querySelectorAll(".tabs button")
     .forEach((el, i) =>
@@ -263,6 +264,9 @@ function show(tab, jumpToJob = false) {
     [madridHome, madridProjects, madridCareer, skillsView, madridProfile][
       tab
     ]();
+  if (tab === 2) {
+    mountCareer();
+  }
   if (tab === 3) disposeSkills = mountSkills(main);
   main.scrollTop = offsets.get(tab) || 0;
   lastY = main.scrollTop;
@@ -474,7 +478,103 @@ function madridProjects() {
     )
     .join("");
 }
+const milestones = employers
+  .flatMap(([id, name, sector, roles]) =>
+    roles.map(([role, dates, text]) => ({
+      id,
+      name,
+      sector,
+      role,
+      dates,
+      text,
+    })),
+  )
+  .reverse();
+let position = milestones.length - 1;
+let allRoles = false;
 function madridCareer() {
+  return `<div class="segments glass career-mode" role="radiogroup" aria-label="Career view">
+    ${["Time Machine", "All roles"].map((label, i) => `<label><input type="radio" name="career-mode" value="${i}" ${i === Number(allRoles) ? "checked" : ""}><span>${label}</span></label>`).join("")}
+  </div><div id="career-content"></div>`;
+}
+function mountCareer() {
+  const selector = $(".career-mode");
+  selector.onchange = (event) => {
+    allRoles = event.target.value === "1";
+    mountCareer();
+  };
+  selector.style.setProperty("--segment", Number(allRoles));
+  const content = $("#career-content");
+  if (allRoles) {
+    content.innerHTML = careerList();
+    return;
+  }
+  const last = milestones.length - 1;
+  content.innerHTML = `<div class="dial glass">
+    <div class="dial-top">
+      <button aria-label="Previous role" id="earlier">‹</button>
+      <div><strong id="year"></strong><small id="counter"></small></div>
+      <button aria-label="Next role" id="later">›</button>
+    </div>
+    <div class="ruler">
+      ${milestones.map(() => "<i></i>").join("")}
+      <input id="scrub" aria-label="Career milestone" type="range" min="0" max="${last}" value="${position}">
+    </div>
+    <div class="ends"><span>2011</span><span>Drag to explore</span><span>Now</span></div>
+  </div>
+  <div class="deck" aria-live="polite" aria-atomic="true"></div>`;
+  const deck = $(".deck"),
+    scrub = $("#scrub");
+  function select(index) {
+    const direction = Math.sign(index - position);
+    position = Math.min(last, Math.max(0, index));
+    const { id, name, role, dates, text } = milestones[position];
+    $("#year").textContent = dates.slice(4, 8);
+    $("#counter").textContent =
+      "Role " + (position + 1) + " of " + milestones.length;
+    $("#earlier").disabled = position === 0;
+    $("#later").disabled = position === last;
+    scrub.value = position;
+    scrub.setAttribute("aria-valuetext", name + ", " + role + ", " + dates);
+    content
+      .querySelectorAll(".ruler i")
+      .forEach((tick, i) => tick.classList.toggle("selected", i === position));
+    deck.innerHTML = `<article class="job glass">
+      <div class="employer">${employerIcon(id)}<div><h2>${name}</h2><small>${dates}</small></div></div>
+      <section><h3>${role}</h3><p>${text}</p></section>
+      <button class="more" data-tab="2" data-employer="${id}">View in full career ›</button>
+    </article>`;
+    if (direction && !reducedMotion.matches)
+      deck.firstElementChild.animate(
+        [
+          {
+            transform: `translateX(${direction * 24}px) scale(.96)`,
+            opacity: 0.65,
+          },
+          { transform: "none", opacity: 1 },
+        ],
+        { duration: 270, easing: "ease-out" },
+      );
+  }
+  select(position);
+  scrub.oninput = () => select(scrub.valueAsNumber);
+  $("#earlier").onclick = () => select(position - 1);
+  $("#later").onclick = () => select(position + 1);
+  let start;
+  deck.onpointerdown = (e) => {
+    if (!e.isPrimary || e.target.closest("button")) return;
+    start = e.clientX;
+    deck.setPointerCapture(e.pointerId);
+  };
+  deck.onpointercancel = () => (start = undefined);
+  deck.onpointerup = (e) => {
+    if (start === undefined || !e.isPrimary) return;
+    const distance = start - e.clientX;
+    start = undefined;
+    if (Math.abs(distance) > 45) select(position + Math.sign(distance));
+  };
+}
+function careerList() {
   return employers
     .map(
       ([
@@ -536,7 +636,7 @@ function applyTheme(mode) {
   $('meta[name="theme-color"]').content =
     mode === "dark" ? "#12161e" : "#eeeef6";
 }
-show(location.hash === "#skills" ? 3 : 0);
+show(location.hash === "#skills" ? 3 : location.hash === "#career" ? 2 : 0);
 function updateMadridTime() {
   $(".island time").textContent = clock.format(new Date());
   if ($(".time strong"))
@@ -566,6 +666,6 @@ island.addEventListener("keydown", (event) => {
   }
 });
 $("#contact-links").onclick = (event) => {
-  if (event.target.closest("button")) main.focus({preventScroll:true});
+  if (event.target.closest("button")) main.focus({ preventScroll: true });
   setContact(false);
 };
