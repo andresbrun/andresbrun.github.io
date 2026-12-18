@@ -1,94 +1,220 @@
-// Three relative sizes reflect experience, not a numerical proficiency score.
+// Each entry pairs a relative size and tint with its detail sheet.
 const skills = [
   [
     "Swift",
     2,
     17,
-    "Moving to Swift 6",
-    "I led Cabify’s migration to Swift 6 across its entire iOS codebase. At Super, I migrated 60% of a codebase with more than a million lines.",
+    "I lead Swift migrations in large, actively maintained iOS apps.",
+    [
+      [
+        "Cabify",
+        "I set the migration strategy and engineering guidelines. We moved the entire iOS codebase to Swift 6.",
+      ],
+      [
+        "Super",
+        "I migrated 60% of a codebase with over a million lines to Swift 6 as part of the Core Native team.",
+      ],
+    ],
     2,
+    ["Swift Concurrency", "Architecture"],
   ],
   [
     "CI/CD",
     1,
     200,
-    "Shipping every week",
-    "I connected self-hosted GitLab to Bitrise and helped parallelize iOS tests. Builds became about 35% shorter during the migration.",
+    "I helped keep Cabify’s iOS releases on a weekly schedule.",
+    [
+      [
+        "Build pipeline",
+        "I co-developed the connection between self-hosted GitLab and Bitrise using short-lived credentials and parallel tests.",
+      ],
+      [
+        "Release feedback",
+        "Builds became about 35% shorter, with a success rate above 95%. The pipeline took 25 minutes from merge request to deployment decision.",
+      ],
+    ],
     1,
+    ["Leadership", "Architecture"],
   ],
   [
     "CloudKit",
     0,
     224,
-    "Keeping reminders in sync",
-    "I used CloudKit to sync Linnet’s reminders privately through iCloud.",
+    "I built private iCloud sync for Linnet, a reminder app for keeping in touch.",
+    [
+      [
+        "Across devices",
+        "CloudKit keeps reminders in sync through the user’s own iCloud account.",
+      ],
+      [
+        "On the device",
+        "The app, widget and Share Extension share a SwiftData store. The widget can read reminders without needing the main app on screen.",
+      ],
+    ],
     0,
+    ["WidgetKit", "Architecture"],
   ],
   [
     "AI agents",
     1,
     269,
-    "Sharing coding workflows",
-    "I write reusable instructions for coding agents and set limits on what they can do. At Cabify, I helped engineering teams adopt these workflows.",
+    "I build reusable coding workflows so engineers can share the approaches that work for them.",
+    [
+      [
+        "Team adoption",
+        "At Cabify, I led initiatives to share agent skills across engineering teams.",
+      ],
+      [
+        "Daily development",
+        "At Super, I experiment with coding agents and write instructions that set boundaries for what they can do.",
+      ],
+    ],
+    null,
+    ["Leadership", "CI/CD"],
   ],
   [
     "SwiftUI",
     2,
     197,
-    "From UIKit to SwiftUI",
-    "I led the migration of 80% of Cabify’s iOS views to SwiftUI. I defined the migration approach and set guidelines for the team.",
+    "I led the migration of 80% of Cabify’s iOS views from UIKit to SwiftUI.",
+    [
+      [
+        "Migration strategy",
+        "I defined how the team would move screens across and set guidelines for engineers working with both frameworks.",
+      ],
+      [
+        "Ongoing delivery",
+        "We continued to ship weekly. I managed the release pipeline and test automation that supported that cadence.",
+      ],
+    ],
+    1,
+    ["UIKit", "Architecture"],
   ],
   [
     "Tuist",
     0,
     302,
-    "Managing Apple targets",
-    "I use Tuist to define Linnet’s Apple platform targets and keep the project configuration in code.",
+    "I use Tuist to describe Linnet’s Apple platform targets in Swift.",
+    [
+      [
+        "Project setup",
+        "The project manifest defines the app and its companion targets, including the widget and Share Extension.",
+      ],
+      [
+        "Platform support",
+        "Linnet ships on iPhone, iPad, Mac through Mac Catalyst, and Apple Watch.",
+      ],
+    ],
     0,
+    ["Swift", "WidgetKit"],
   ],
   [
     "WidgetKit",
     0,
     165,
-    "Beyond the app",
-    "I built a Home Screen widget for Linnet that reads the same SwiftData store as the app and its Share Extension.",
+    "I built a Home Screen widget that puts Linnet reminders within reach.",
+    [
+      [
+        "Shared data",
+        "The widget reads the same SwiftData store as the app and Share Extension.",
+      ],
+      [
+        "Adding a reminder",
+        "The Share Extension gives people another way to add information to Linnet. The widget can then display that shared data.",
+      ],
+    ],
     0,
+    ["CloudKit", "Tuist"],
   ],
   [
     "Leadership",
     1,
     35,
-    "Growing engineering teams",
-    "I managed two teams at Cabify and coached engineers on career development. At Super I redesigned guild meetings for 36 iOS developers.",
+    "I work with engineers on technical decisions and career development.",
+    [
+      [
+        "Managing two teams",
+        "At Cabify, I coached engineers and worked with product managers to set delivery priorities.",
+      ],
+      [
+        "An iOS community",
+        "At Super, I redesigned the guild meetings for 36 iOS developers. I also share reusable workflows for AI coding agents.",
+      ],
+    ],
+    null,
+    ["Architecture", "AI agents"],
   ],
   [
     "UIKit",
     2,
     248,
-    "Custom navigation",
-    "I built a reusable navigation controller with cube, flip and pixel effects. My second UIKit library hides the header as you scroll.",
+    "I’ve published two open-source libraries for navigation and scrolling in UIKit apps.",
+    [
+      [
+        "Navigation transitions",
+        "ABCustomUINavigationController adds cube, flip and pixel effects to screen transitions.",
+      ],
+      [
+        "Scroll behavior",
+        "ABFullScrollViewController hides the header as the user scrolls, leaving more room for content.",
+      ],
+    ],
     3,
+    ["SwiftUI", "Swift"],
   ],
   [
     "Architecture",
     2,
     167,
-    "Evolving a large app",
-    "As Staff iOS Developer at Cabify, I set the technical direction for the app and maintained its architecture through major UI and language migrations.",
+    "I’ve shaped how teams build and maintain apps that change over years of releases.",
+    [
+      [
+        "Technical direction",
+        "As Staff iOS Developer at Cabify, I maintained the app architecture through the Swift 6 and SwiftUI migrations.",
+      ],
+      [
+        "Shared foundations",
+        "On Super’s Core Native team, I work on performance, stability and developer tools for apps across multiple markets.",
+      ],
+    ],
+    2,
+    ["Swift", "Leadership"],
   ],
   [
     "TCA",
     0,
     339,
-    "The Composable Architecture",
-    "I’m interested in how explicit state, actions and effects make complex features easier to test and reason about.",
+    "I’m interested in how The Composable Architecture makes feature behavior easier to test.",
+    [
+      [
+        "State and actions",
+        "In a reminder editor, typing a date and tapping Save are separate actions. The reducer describes how each one changes the screen’s state.",
+      ],
+      [
+        "A test I’d write",
+        "If saving fails, the user should see an error and keep the date they entered. A test can check both outcomes without contacting a server.",
+      ],
+    ],
+    null,
+    ["Architecture", "SwiftUI"],
   ],
   [
     "Swift Concurrency",
     1,
     214,
-    "Asynchronous work",
-    "I use async/await to make asynchronous Swift code easier to follow. I’m particularly interested in keeping UI work responsive while data loads.",
+    "I use async/await to make asynchronous code easier to follow and keep interfaces responsive.",
+    [
+      [
+        "A UI example",
+        "When a search changes, I want the newest query to own the results. A slower response to an earlier query shouldn’t replace them.",
+      ],
+      [
+        "How I’d handle it",
+        "Cancel the previous task, check for cancellation before showing results and update the interface on the main actor.",
+      ],
+    ],
+    null,
+    ["Swift", "SwiftUI"],
   ],
 ];
 function skillsView() {
@@ -111,16 +237,53 @@ function mountSkills(root) {
     tilting = false,
     active = true;
   const gravity = { x: 0, y: 1 };
+  function showSkill(index, history = []) {
+    const [name, level, hue, summary, sections, project, related] =
+      skills[index];
+    const back = history.at(-1);
+    sheet.innerHTML = `<div class="skill-detail" style="--hue:${hue}">
+      <div class="skill-bar">
+        ${back === undefined ? "<small>Skills</small>" : `<button class="skill-back">‹ ${skills[back][0]}</button>`}
+        <button class="close" aria-label="Close">×</button>
+      </div>
+      <h2 id="heading">${name}</h2>
+      <div class="skill-level">${levels[level]}</div>
+      <p class="summary">${summary}</p>
+      <div class="evidence">${sections.map(([title, text]) => `<section><h3>${title}</h3><p>${text}</p></section>`).join("")}</div>
+      ${project === null ? "" : `<button class="out">Explore ${projects[project][0]} ›</button>`}
+      <h3>Related skills</h3>
+      <div class="related">${related.map((skill) => `<button>${skill} ›</button>`).join("")}</div>
+    </div>`;
+    if (back !== undefined)
+      sheet.querySelector(".skill-back").onclick = () =>
+        showSkill(back, history.slice(0, -1));
+    sheet.querySelectorAll(".related button").forEach((button, j) => {
+      button.onclick = () =>
+        showSkill(
+          skills.findIndex((skill) => skill[0] === related[j]),
+          [...history, index],
+        );
+    });
+    if (project !== null)
+      sheet.querySelector(".out").onclick = () => {
+        detail(project);
+        const backButton = document.createElement("button");
+        backButton.className = "skill-back";
+        backButton.textContent = "‹ " + name;
+        backButton.onclick = () => showSkill(index, history);
+        sheet.querySelector(".close").after(backButton);
+      };
+    if (!sheet.open) openSheet();
+    else sheet.querySelector(".close").focus({ preventScroll: true });
+    sheet.scrollTop = 0;
+  }
   const items = skills.map(([name, level, hue], i) => {
     const btn = document.createElement("button");
     btn.style.setProperty("--hue", hue);
     btn.innerHTML = `<span>${name}</span><small>${levels[level]}</small>`;
     btn.setAttribute("aria-label", name + ", " + levels[level]);
     btn.onclick = () => {
-      const [name, level, , title, text, project] = skills[i];
-      sheet.innerHTML = `<button class="close" aria-label="Close">×</button><small>${levels[level]} · ${name}</small><h2 id="heading">${title}</h2><p>${text}</p>${project === undefined ? "" : `<button class="out" data-id="${project}">Explore ${projects[project][0]} ›</button>`}`;
-      openSheet();
-      sheet.scrollTop = 0;
+      showSkill(i);
       sheet.addEventListener(
         "close",
         () => btn.focus({ preventScroll: true }),
