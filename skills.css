@@ -1,0 +1,166 @@
+.playground:not(.skill-list) {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(var(--tab-offset) + 77px);
+}
+.playground header,
+.skill-tools {
+  flex: none;
+}
+.night .skill-tools {
+  padding: 6px 12px 12px;
+  border-radius: 24px;
+}
+.skill-tools div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.skill-tools button:not([hidden]) {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 15px;
+}
+.skill-tools button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--surface-text);
+  border-radius: 24px;
+}
+.skill-tools svg {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.skill-tools p {
+  text-align: center;
+  font-size: 13px;
+  margin: 0;
+  text-wrap: balance;
+}
+.arena {
+  position: relative;
+  flex: 1;
+  min-height: 335px;
+  margin: 8px -3cqw 0;
+  isolation: isolate;
+}
+.arena button {
+  --tone: hsl(var(--hue) 78% 53%);
+  --base: hsl(var(--hue) 75% 19%);
+  --shine: hsl(var(--hue) 100% 83%);
+  text-align: center;
+}
+.playground:not(.skill-list) .arena button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--diameter);
+  height: var(--diameter);
+  display: grid;
+  place-content: center;
+  color: white;
+  font-size: var(--font);
+  font-weight: 660;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  text-shadow: 0 1px 5px #000b;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--shine) 85%, transparent);
+  background:
+    radial-gradient(ellipse 29% 14% at 32% 14%, #fffa, transparent),
+    radial-gradient(circle at 54% 96%, var(--tone), transparent 44%),
+    radial-gradient(
+      circle at 50% 52%,
+      var(--base) 14%,
+      color-mix(in srgb, var(--base) 85%, transparent) 48%,
+      var(--tone) 84%
+    );
+  box-shadow:
+    inset 0 2px 6px #fff8,
+    inset 0 -4px 12px var(--shine),
+    0 6px 14px #0003;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  transition: box-shadow 0.16s;
+}
+.arena button span {
+  pointer-events: none;
+}
+.playground:not(.skill-list) .arena small {
+  display: none;
+}
+.arena button:is(.held, :focus-visible) {
+  z-index: 2;
+  cursor: grabbing;
+  outline: 3px solid var(--shine);
+  outline-offset: 2px;
+}
+.skill-list .arena {
+  margin: 14px 0;
+  background: rgb(var(--panel) / 0.94);
+  border-radius: 24px;
+}
+.skill-list .arena button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 12px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+}
+.skill-list .arena button:before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: var(--tone);
+  border-radius: 50%;
+}
+.skill-list .arena small {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 12px;
+}
+.skill-list .arena button + button {
+  border-top: 1px solid #8883;
+}
+dialog button.out {
+  width: 100%;
+}
+@media (max-width: 350px) {
+  .skill-tools button:not([hidden]) {
+    font-size: 14px;
+    padding: 0 6px;
+  }
+  .tabs button {
+    font-size: 10px;
+  }
+}
+@media (max-height: 680px) {
+  .playground:not(.skill-list) header {
+    height: calc(54px + var(--safe-top));
+    margin-bottom: 4px;
+  }
+  .playground:not(.skill-list) header small {
+    display: none;
+  }
+  .playground:not(.skill-list) .skill-tools {
+    padding-block: 0 6px;
+  }
+  .playground:not(.skill-list) .skill-tools p {
+    font-size: 12px;
+  }
+  .playground:not(.skill-list) .arena {
+    min-height: 300px;
+  }
+}

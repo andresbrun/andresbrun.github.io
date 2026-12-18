@@ -9,11 +9,12 @@ const paths = [
   "M3 10 12 3l9 7v10H15v-7H9v7H3Z",
   "M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z",
   "M12 3a9 9 0 1 0 .01 0M12 7v6l4 2",
+  "M8 3a5 5 0 1 0 .01 0M17.5 9a3.5 3.5 0 1 0 .01 0M10 15a3.5 3.5 0 1 0 .01 0",
   "M12 3a4 4 0 1 0 .01 0M4 21a8 7 0 0 1 16 0Z",
 ];
 const icon = (i) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[i]}"/></svg>`;
-const titles = ["Home", "Projects", "Career", "Profile"];
+const titles = ["Home", "Projects", "Career", "Skills", "Profile"];
 const tabBar = $(".tabs");
 tabBar.innerHTML = titles
   .map(
@@ -209,6 +210,7 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Tab") resetNavigation();
 });
 
+let disposeSkills;
 let currentTab;
 const offsets = new Map();
 function show(tab, jumpToJob = false) {
@@ -221,6 +223,9 @@ function show(tab, jumpToJob = false) {
   }
   resetNavigation();
   if (currentTab !== undefined) offsets.set(currentTab, main.scrollTop);
+  disposeSkills?.();
+  disposeSkills = null;
+  main.classList.toggle("playground", tab === 3);
   currentTab = tab;
   document
     .querySelectorAll(".tabs button")
@@ -235,7 +240,10 @@ function show(tab, jumpToJob = false) {
     : `<small>Andrés Brun</small><h1>${titles[tab]}</h1>`;
   main.innerHTML =
     `<header><div class="nav-title">${heading}</div><button class="glass" aria-label="Portfolio settings" id="settings">•••</button></header>` +
-    [madridHome, madridProjects, madridCareer, madridProfile][tab]();
+    [madridHome, madridProjects, madridCareer, skillsView, madridProfile][
+      tab
+    ]();
+  if (tab === 3) disposeSkills = mountSkills(main);
   main.scrollTop = offsets.get(tab) || 0;
   lastY = main.scrollTop;
   updateHeader();
@@ -412,12 +420,12 @@ function employerIcon(id) {
 }
 function madridHome() {
   return `<div class="widgets">
-    <button class="glass wide intro" data-tab="3">${portrait}<span>Senior iOS Engineer<small>iOS since 2011 · Swift Concurrency</small></span>›</button>
+    <button class="glass wide intro" data-tab="4">${portrait}<span>Senior iOS Engineer<small>iOS since 2011 · Swift Concurrency</small></span>›</button>
     <button class="glass metric" data-tab="2" data-employer="cabify">Cabify<strong>80%</strong>of views moved from UIKit to SwiftUI</button>
     <button class="glass metric" data-id="1">Cabify<strong>~35%</strong>shorter builds with Bitrise</button>
     <button class="glass wide" data-id="2">${employerIcon("super")}<span>Mobile platform<small>Migrated 60% of Super’s 1M+ line codebase to Swift 6</small></span>›</button>
     <button class="glass wide" data-id="0">${linnetIcon}<span>Linnet · Independent app<small>Shipped on iPhone, iPad, Mac and Apple Watch</small></span>›</button>
-    <button class="glass wide" data-tab="2" data-employer="cabify">${icon(3)}<span>Technical leadership<small>Staff iOS developer and manager of two teams at Cabify</small></span>›</button>
+    <button class="glass wide" data-tab="2" data-employer="cabify">${icon(4)}<span>Technical leadership<small>Staff iOS developer and manager of two teams at Cabify</small></span>›</button>
   </div>`;
 }
 function madridProjects() {
@@ -507,7 +515,7 @@ function applyTheme(mode) {
   $('meta[name="theme-color"]').content =
     mode === "dark" ? "#12161e" : "#eeeef6";
 }
-show(0);
+show(location.hash === "#skills" ? 3 : 0);
 setInterval(() => {
   if ($(".time strong"))
     $(".time strong").textContent = clock.format(new Date());

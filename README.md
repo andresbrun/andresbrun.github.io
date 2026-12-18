@@ -4,7 +4,9 @@ Personal portfolio for an iOS and mobile platform engineer. The site uses static
 
 ## Local preview
 
-Run `python3 -m http.server 8000` from the repository root and open [localhost:8000](http://localhost:8000/). Edit `portfolio.js` for the four tabs and `styles.css` for styling.
+Run `python3 -m http.server 8000` from the repository root and open [localhost:8000](http://localhost:8000/). Edit `portfolio.js` for the five tabs and `styles.css` for styling.
+
+Open [Skills](http://localhost:8000/#skills) to preview the playground. Edit the skill names, sizes and examples in `skills.js` and the bubble styling in `skills.css`. The simulation uses a local copy of Matter.js 0.20.0 (MIT, see `vendor/matter.LICENSE`).
 
 GitHub Pages publishes the root of `main` to [andresbrun.github.io](https://andresbrun.github.io/).
 
