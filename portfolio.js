@@ -14,8 +14,12 @@ const paths = [
 const icon = (i) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[i]}"/></svg>`;
 const titles = ["Home", "Projects", "Career", "Profile"];
-$(".tabs").innerHTML = titles
-  .map((text, i) => `<button data-tab="${i}">${icon(i)}${text}</button>`)
+const tabBar = $(".tabs");
+tabBar.innerHTML = titles
+  .map(
+    (text, i) =>
+      `<button data-tab="${i}">${icon(i)}<span>${text}</span></button>`,
+  )
   .join("");
 const gh = "https://github.com/andresbrun";
 const apps = "https://apps.apple.com/";
@@ -163,7 +167,47 @@ function updateHeader() {
     : Math.min(1, Math.max(0, main.scrollTop / 48));
   main.querySelector("header").style.setProperty("--collapse", progress);
 }
-main.addEventListener("scroll", updateHeader, { passive: true });
+// Measure travel since the last change of direction, ignoring elastic overscroll.
+let lastY = 0;
+let travel = 0;
+function setCompact(compact) {
+  if (tabBar.classList.contains("compact") === compact) return;
+  tabBar.classList.toggle("compact", compact);
+  const active = tabBar.querySelector('[aria-current="page"]');
+  if (compact)
+    active.setAttribute(
+      "aria-label",
+      titles[currentTab] + ", expand navigation",
+    );
+  else active.removeAttribute("aria-label");
+  travel = 0;
+}
+function resetNavigation() {
+  setCompact(false);
+  lastY = main.scrollTop;
+  travel = 0;
+}
+main.addEventListener(
+  "scroll",
+  () => {
+    updateHeader();
+    const y = Math.max(
+      0,
+      Math.min(main.scrollTop, main.scrollHeight - main.clientHeight),
+    );
+    const delta = y - lastY;
+    lastY = y;
+    if (delta * travel < 0) travel = 0;
+    travel += delta;
+    if (y < 12 || travel < -8) setCompact(false);
+    else if (y > 36 && travel > 24 && !tabBar.querySelector(":focus-visible"))
+      setCompact(true);
+  },
+  { passive: true },
+);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Tab") resetNavigation();
+});
 
 let currentTab;
 const offsets = new Map();
@@ -175,6 +219,7 @@ function show(tab, jumpToJob = false) {
     });
     return;
   }
+  resetNavigation();
   if (currentTab !== undefined) offsets.set(currentTab, main.scrollTop);
   currentTab = tab;
   document
@@ -192,17 +237,23 @@ function show(tab, jumpToJob = false) {
     `<header><div class="nav-title">${heading}</div><button class="glass" aria-label="Portfolio settings" id="settings">•••</button></header>` +
     [madridHome, madridProjects, madridCareer, madridProfile][tab]();
   main.scrollTop = offsets.get(tab) || 0;
+  lastY = main.scrollTop;
   updateHeader();
 }
 document.onclick = (e) => {
   const b = e.target.closest("button");
   if (e.target === $(".phone") || b?.classList.contains("close")) sheet.close();
   if (!b) return;
+  if (tabBar.contains(b) && tabBar.classList.contains("compact")) {
+    resetNavigation();
+    return;
+  }
   if (b.dataset.tab) show(+b.dataset.tab, !!b.dataset.employer);
   if (b.dataset.employer) {
     const job = document.getElementById("role-" + b.dataset.employer);
     job.focus({ preventScroll: true });
     job.scrollIntoView({ block: "start" });
+    resetNavigation();
   }
   if (b.dataset.id) detail(+b.dataset.id);
   if (b.id === "settings") {

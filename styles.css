@@ -232,11 +232,14 @@ h2 {
   bottom: var(--tab-offset);
   left: 4%;
   width: 92%;
+  height: 68px;
   display: flex;
   padding: 5px;
   border-radius: 50px;
 }
 .tabs button {
+  overflow: hidden;
+  min-width: 0;
   flex: 1;
   font-size: 11px;
   font-weight: 600;
@@ -246,6 +249,34 @@ h2 {
 .tabs button[aria-current="page"] {
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.tabs button span {
+  display: block;
+  line-height: 16px;
+}
+.tabs.compact {
+  padding: 0;
+  width: 58px;
+  height: 58px;
+}
+.tabs.compact button:not([aria-current="page"]) {
+  flex-grow: 0;
+  visibility: hidden;
+  opacity: 0;
+}
+.tabs.compact button[aria-current="page"] {
+  background: transparent;
+  padding: 0;
+}
+.tabs.compact span {
+  display: none;
+}
+.tabs.compact svg {
+  margin-bottom: 0;
+}
+.phone:has(.tabs.compact)::before {
+  transform: translateY(28px);
+  opacity: 0.65;
 }
 button svg,
 label svg {
@@ -421,8 +452,20 @@ dialog p {
   dialog[open] {
     animation: rise 0.3s ease-out;
   }
+  .tabs {
+    transition:
+      width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.25s ease;
+  }
+  .phone::before {
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
   .tabs button {
     transition:
+      flex-grow 0.28s ease,
+      opacity 0.18s ease,
       background 0.22s,
       scale 0.2s;
   }
