@@ -357,7 +357,7 @@ function madridProjects() {
       ([title, items]) =>
         `<h2 class="section">${title}</h2><div class="group">${items
           .map((i) => {
-            const id = { 1: "cabify", 2: "super", 5: "feverup", 6: "job" }[i];
+            const id = { 1: "cabify", 2: "super", 5: "feverup", 6: "job", 7: "aplazame" }[i];
             return id
               ? `<button class="row" data-id="${i}">${employerIcon(id)}<span>${projectTitle(i)}<small>${projects[i][1]}</small></span>›</button>`
               : row(i);

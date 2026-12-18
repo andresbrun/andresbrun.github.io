@@ -598,3 +598,7 @@ dialog .linnet {
 dialog label {
   gap: 12px;
 }
+.emblem[src$="/aplazame.png"] {
+  background: #fff;
+  padding: 5px;
+}
