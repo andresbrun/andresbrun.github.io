@@ -128,17 +128,37 @@ const link = (url, title) =>
 const row = (i) =>
   `<button class="row" data-id="${i}">${i === 0 ? linnetIcon : `<b style="background:${projects[i][5]}">${projects[i][3].startsWith(gh + "/") ? "&lt;/&gt;" : projects[i][0][0]}</b>`}<span>${projectTitle(i)}<small>${projects[i][1]}</small></span>›</button>`;
 function openSheet() {
-  sheet.show();
+  if (!sheet.open) sheet.show();
   main.inert = $(".tabs").inert = true;
   $(".phone").classList.add("presented");
   $(".close").focus();
+}
+async function dismissSheet() {
+  if (!sheet.open || sheet.classList.contains("closing")) return;
+  sheet.classList.add("closing");
+  if (!reducedMotion.matches) {
+    const exit = sheet.animate(
+      [
+        {
+          transform: getComputedStyle(sheet).transform,
+          opacity: getComputedStyle(sheet).opacity,
+        },
+        { transform: "translateY(100%)", opacity: 0.4 },
+      ],
+      { duration: 230, easing: "cubic-bezier(.4,0,.8,.4)", fill: "forwards" },
+    );
+    await exit.finished.catch(() => {});
+    sheet.close();
+    exit.cancel();
+  } else sheet.close();
+  sheet.classList.remove("closing");
 }
 sheet.onclose = () => {
   main.inert = $(".tabs").inert = false;
   $(".phone").classList.remove("presented");
 };
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && sheet.open) sheet.close();
+  if (e.key === "Escape") dismissSheet();
 });
 function detail(i) {
   const [, tag, copy, url, label] = projects[i];
@@ -239,7 +259,7 @@ function show(tab, jumpToJob = false) {
       "</strong></div><h1>Andrés Brun</h1>"
     : `<small>Andrés Brun</small><h1>${titles[tab]}</h1>`;
   main.innerHTML =
-    `<header><div class="nav-title">${heading}</div><button class="glass" aria-label="Portfolio settings" id="settings">•••</button></header>` +
+    `<header><div class="nav-title">${heading}</div><div class="nav-actions">${tab === 3 ? '<button id="layout" class="glass"></button>' : ""}<button class="glass" aria-label="Portfolio settings" id="settings">•••</button></div></header>` +
     [madridHome, madridProjects, madridCareer, skillsView, madridProfile][
       tab
     ]();
@@ -250,7 +270,8 @@ function show(tab, jumpToJob = false) {
 }
 document.onclick = (e) => {
   const b = e.target.closest("button");
-  if (e.target === $(".phone") || b?.classList.contains("close")) sheet.close();
+  if (e.target === $(".phone") || b?.classList.contains("close"))
+    return dismissSheet();
   if (!b) return;
   if (tabBar.contains(b) && tabBar.classList.contains("compact")) {
     resetNavigation();

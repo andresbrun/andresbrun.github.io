@@ -217,22 +217,22 @@ const skills = [
     ["Swift", "SwiftUI"],
   ],
 ];
+let preferredSkillList;
 function skillsView() {
   return `<section class="skill-tools glass">
-    <div><button id="shuffle" aria-label="Toss bubbles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-6q1-2 4-2h3m-3-3 3 3-3 3"/></svg>Toss</button>
-    <button id="tilt" aria-pressed="false" hidden>Tilt</button>
-    <button id="layout">List view</button></div>
     <p id="skill-hint" aria-live="polite"></p>
+    <button id="tilt" aria-pressed="false" hidden>Tilt</button>
     </section><div class="arena" role="group" aria-label="Skills" aria-describedby="skill-hint"></div>`;
 }
 function mountSkills(root) {
   const arena = root.querySelector(".arena"),
     hint = $("#skill-hint"),
     toggle = $("#layout"),
-    toss = $("#shuffle"),
     tilt = $("#tilt");
   const levels = ["Supporting skill", "Experienced", "Core skill"];
-  let list = reducedMotion.matches || !window.Matter || root.clientHeight < 530;
+  let list =
+    !window.Matter ||
+    (preferredSkillList ?? (reducedMotion.matches || root.clientHeight < 530));
   let stop,
     tilting = false,
     active = true;
@@ -324,28 +324,34 @@ function mountSkills(root) {
       tilt.setAttribute("aria-pressed", "true");
       tilting = true;
     } catch {
-      hint.textContent = "Tilt unavailable. Drag or toss the bubbles instead.";
+      hint.textContent = "Tilt unavailable. Drag the bubbles instead.";
     }
   };
   function render() {
     stop?.();
     disableTilt();
     root.classList.toggle("skill-list", list);
+    arena.classList.toggle("glass", list);
+    toggle.title = list ? "Show bubbles" : "Show list";
+    toggle.setAttribute("aria-label", toggle.title);
+    toggle.innerHTML = list
+      ? icon(3)
+      : `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h.5M4 12h.5M4 18h.5M9 6h11M9 12h11M9 18h11"/></svg>`;
     toggle.hidden = !window.Matter;
-    toggle.textContent = list ? "Bubbles" : "List view";
     tilt.hidden =
       list ||
       !window.isSecureContext ||
       !window.DeviceOrientationEvent ||
       !navigator.maxTouchPoints;
-    toss.hidden = list;
+
     hint.textContent = list
       ? "Select a skill to explore my experience."
       : "Drag or tap a bubble. Size reflects experience.";
-    if (!list) stop = simulateSkills(arena, items, toss, gravity);
+    if (!list) stop = simulateSkills(arena, items, gravity);
   }
   toggle.onclick = () => {
-    list = !list;
+    preferredSkillList = list = !list;
+    resetNavigation();
     root.scrollTop = 0;
     render();
   };
@@ -356,7 +362,7 @@ function mountSkills(root) {
     disableTilt();
   };
 }
-function simulateSkills(arena, items, toss, gravity) {
+function simulateSkills(arena, items, gravity) {
   const { Engine, Bodies, Body, Composite, Sleeping } = Matter;
   const engine = Engine.create({
     enableSleeping: true,
@@ -523,14 +529,6 @@ function simulateSkills(arena, items, toss, gravity) {
   function cancelClick(e) {
     e.stopImmediatePropagation();
   }
-  toss.onclick = () =>
-    balls.forEach((b) => {
-      Sleeping.set(b, false);
-      Body.setVelocity(b, {
-        x: Math.random() * 16 - 8,
-        y: -10 - Math.random() * 10,
-      });
-    });
   const observer = new ResizeObserver(reset);
   observer.observe(arena);
   frame = requestAnimationFrame(tick);
@@ -538,7 +536,6 @@ function simulateSkills(arena, items, toss, gravity) {
     observer.disconnect();
     cancelAnimationFrame(frame);
     Engine.clear(engine);
-    toss.onclick = null;
     items.forEach((btn) => {
       btn.onpointerdown =
         btn.onpointermove =

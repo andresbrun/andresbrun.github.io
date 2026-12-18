@@ -172,7 +172,9 @@ header::before {
     scale(calc(1 - 0.45 * var(--collapse)));
   white-space: nowrap;
 }
-#settings {
+.nav-actions {
+  display: flex;
+  gap: 8px;
   position: relative;
   pointer-events: auto;
   transform: translateY(calc(-10px * var(--collapse)));
@@ -204,6 +206,7 @@ h2 {
     0 5px 22px #1112261a;
   border-radius: 32px;
 }
+#layout,
 #settings,
 .close {
   width: 44px;
@@ -375,18 +378,33 @@ dialog {
   width: 100%;
   max-width: 100%;
   border: 0;
-  border-radius: 34px 34px 0 0;
+  --sheet-radius: 34px;
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
+  overflow: auto;
+  clip-path: inset(0 round var(--sheet-radius) var(--sheet-radius) 0 0);
   background: rgb(var(--panel));
   color: inherit;
   padding: 28px 6% calc(40px + env(safe-area-inset-bottom));
   overscroll-behavior: contain;
 }
-.presented::after {
+.phone::after {
+  pointer-events: none;
+  opacity: 0;
   z-index: 1;
   content: "";
   position: absolute;
   inset: 0;
   background: #090b1655;
+}
+.presented::after {
+  opacity: 1;
+  pointer-events: auto;
+}
+.phone:has(dialog.closing)::after {
+  opacity: 0;
+}
+dialog.closing {
+  pointer-events: none;
 }
 dialog {
   z-index: 2;
@@ -449,6 +467,9 @@ dialog p {
   border-radius: 50%;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .phone::after {
+    transition: opacity 0.23s ease;
+  }
   dialog[open] {
     animation: rise 0.3s ease-out;
   }

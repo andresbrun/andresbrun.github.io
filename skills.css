@@ -7,14 +7,20 @@
 .skill-tools {
   flex: none;
 }
-.night .skill-tools {
-  padding: 6px 12px 12px;
-  border-radius: 24px;
+#layout svg {
+  margin: auto;
 }
-.skill-tools div {
+.night .skill-tools {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  min-height: 44px;
+  border-radius: 22px;
+}
+.night .skill-list .skill-tools {
+  display: none;
 }
 .skill-tools button:not([hidden]) {
   display: flex;
@@ -31,11 +37,6 @@
   background: var(--accent);
   color: var(--surface-text);
   border-radius: 24px;
-}
-.skill-tools svg {
-  width: 18px;
-  height: 18px;
-  margin: 0;
 }
 .skill-tools p {
   text-align: center;
@@ -105,8 +106,8 @@
   outline-offset: 2px;
 }
 .skill-list .arena {
-  margin: 14px 0;
-  background: rgb(var(--panel) / 0.94);
+  margin: 0;
+  overflow: hidden;
   border-radius: 24px;
 }
 .skill-list .arena button {
@@ -156,7 +157,7 @@ dialog button.out {
     display: none;
   }
   .playground:not(.skill-list) .skill-tools {
-    padding-block: 0 6px;
+    padding-block: 0;
   }
   .playground:not(.skill-list) .skill-tools p {
     font-size: 12px;
