@@ -155,7 +155,28 @@ const clock = new Intl.DateTimeFormat("en-GB", {
   minute: "2-digit",
   timeZone: "Europe/Madrid",
 });
-function show(tab) {
+// Keep the full header in the layout so collapsing it doesn't change scroll height.
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+function updateHeader() {
+  const progress = reducedMotion.matches
+    ? Number(main.scrollTop >= 32)
+    : Math.min(1, Math.max(0, main.scrollTop / 48));
+  main.querySelector("header").style.setProperty("--collapse", progress);
+}
+main.addEventListener("scroll", updateHeader, { passive: true });
+
+let currentTab;
+const offsets = new Map();
+function show(tab, jumpToJob = false) {
+  if (tab === currentTab && !jumpToJob) {
+    main.scrollTo({
+      top: 0,
+      behavior: reducedMotion.matches ? "instant" : "smooth",
+    });
+    return;
+  }
+  if (currentTab !== undefined) offsets.set(currentTab, main.scrollTop);
+  currentTab = tab;
   document
     .querySelectorAll(".tabs button")
     .forEach((el, i) =>
@@ -168,15 +189,16 @@ function show(tab) {
       "</strong></div><h1>Andrés Brun</h1>"
     : `<small>Andrés Brun</small><h1>${titles[tab]}</h1>`;
   main.innerHTML =
-    `<header><div>${heading}</div><button class="glass" aria-label="Portfolio settings" id="settings">•••</button></header>` +
+    `<header><div class="nav-title">${heading}</div><button class="glass" aria-label="Portfolio settings" id="settings">•••</button></header>` +
     [madridHome, madridProjects, madridCareer, madridProfile][tab]();
-  main.scrollTop = 0;
+  main.scrollTop = offsets.get(tab) || 0;
+  updateHeader();
 }
 document.onclick = (e) => {
   const b = e.target.closest("button");
   if (e.target === $(".phone") || b?.classList.contains("close")) sheet.close();
   if (!b) return;
-  if (b.dataset.tab) show(+b.dataset.tab);
+  if (b.dataset.tab) show(+b.dataset.tab, !!b.dataset.employer);
   if (b.dataset.employer) {
     const job = document.getElementById("role-" + b.dataset.employer);
     job.focus({ preventScroll: true });
@@ -355,9 +377,15 @@ function madridProjects() {
   ]
     .map(
       ([title, items]) =>
-        `<h2 class="section">${title}</h2><div class="group">${items
+        `<h2 class="section">${title}</h2><div class="group glass">${items
           .map((i) => {
-            const id = { 1: "cabify", 2: "super", 5: "feverup", 6: "job", 7: "aplazame" }[i];
+            const id = {
+              1: "cabify",
+              2: "super",
+              5: "feverup",
+              6: "job",
+              7: "aplazame",
+            }[i];
             return id
               ? `<button class="row" data-id="${i}">${employerIcon(id)}<span>${projectTitle(i)}<small>${projects[i][1]}</small></span>›</button>`
               : row(i);
@@ -374,7 +402,7 @@ function madridCareer() {
         name,
         sector,
         roles,
-      ]) => `<article class="job" id="role-${id}" tabindex="-1">
+      ]) => `<article class="job glass" id="role-${id}" tabindex="-1">
     <div class="employer">${employerIcon(id)}<div><h2>${name}</h2><small>${sector}</small></div></div>
     ${roles.map(([role, dates, text]) => `<section><h3>${role}</h3><small>${dates}</small><p>${text}</p></section>`).join("")}
     ${id === "cabify" ? '<button class="more" data-id="1">Explore the CI/CD work ›</button>' : ""}
@@ -383,8 +411,8 @@ function madridCareer() {
     .join("");
 }
 function madridProfile() {
-  return `<section class="bio">${portrait}<h2>Andrés Brun Moreno</h2>iOS &amp; Mobile Platform Engineer<p>Madrid, Spain</p></section>
- <article class="about"><h2>What I enjoy</h2><p>I love figuring out where people get stuck and designing interactions that make the next step feel obvious. I get just as much joy from helping other teams build interfaces that delight their users.</p>
+  return `<section class="bio glass">${portrait}<h2>Andrés Brun Moreno</h2>iOS &amp; Mobile Platform Engineer<p>Madrid, Spain</p></section>
+ <article class="about glass"><h2>What I enjoy</h2><p>I love figuring out where people get stuck and designing interactions that make the next step feel obvious. I get just as much joy from helping other teams build interfaces that delight their users.</p>
  <h2>Apple platforms</h2><p>Since 2011, I’ve shipped many iOS apps and maintained apps on a weekly release schedule. I specialize in Swift 6, SwiftUI, UIKit and Swift Concurrency, and I’ve built apps for iPhone, iPad, Mac and Apple Watch.</p>
  <h2>Engineering teams</h2><p>I mentor engineers, help teams migrate from UIKit to SwiftUI and make builds faster. I also write reusable instructions for AI coding agents and define what they can do safely.</p></article>
  ${link("https://www.linkedin.com/in/abrunm/", "Get in touch on LinkedIn")}${link(gh, "Browse my GitHub")}`;
