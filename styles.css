@@ -74,6 +74,7 @@ input {
   min-width: 0;
 }
 .phone {
+  --safe-top: 52px;
   position: relative;
   isolation: isolate;
   width: 404px;
@@ -93,7 +94,11 @@ input {
     url(assets/madrid-after-dark.webp) 90% center/cover;
 }
 .status {
-  height: 52px;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  pointer-events: none;
+  height: var(--safe-top);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -109,8 +114,7 @@ input {
   left: 34.5%;
 }
 main {
-  --safe-top: 0px;
-  height: calc(100% - 52px);
+  height: 100%;
   overflow: auto;
   padding: 0 5% calc(110px + env(safe-area-inset-bottom));
   scrollbar-width: none;
@@ -142,8 +146,8 @@ header::before {
   background: rgb(var(--panel) / max(76%, var(--opacity)));
   backdrop-filter: blur(20px) saturate(170%);
   -webkit-backdrop-filter: blur(20px) saturate(170%);
-  mask-image: linear-gradient(black 72%, transparent);
-  -webkit-mask-image: linear-gradient(black 72%, transparent);
+  mask-image: linear-gradient(black calc(100% - 22px), transparent);
+  -webkit-mask-image: linear-gradient(black calc(100% - 22px), transparent);
   opacity: var(--collapse);
 }
 .nav-title {
@@ -423,7 +427,6 @@ dialog p {
     border-radius: 0;
   }
   main {
-    height: 100%;
     --safe-top: env(safe-area-inset-top, 0px);
   }
 }
