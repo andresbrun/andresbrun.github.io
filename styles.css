@@ -401,6 +401,14 @@ dialog.closing {
 dialog {
   z-index: 2;
 }
+dialog,
+dialog .tour {
+  scrollbar-width: none;
+}
+dialog::-webkit-scrollbar,
+dialog .tour::-webkit-scrollbar {
+  display: none;
+}
 .close {
   float: right;
   font-size: 25px;
