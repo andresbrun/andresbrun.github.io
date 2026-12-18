@@ -260,7 +260,7 @@ function show(tab, jumpToJob = false) {
       "</strong></div><h1>Andrés Brun</h1>"
     : `<small>Andrés Brun</small><h1>${titles[tab]}</h1>`;
   main.innerHTML =
-    `<header><div class="nav-title">${heading}</div><div class="nav-actions">${tab === 3 ? '<button id="layout" class="glass"></button>' : ""}<button class="glass" aria-label="Portfolio settings" id="settings">•••</button></div></header>` +
+    `<header><div class="nav-title">${heading}</div><div class="nav-actions">${tab === 2 || tab === 3 ? '<button id="layout" class="glass"></button>' : ""}<button class="glass" aria-label="Portfolio settings" id="settings">•••</button></div></header>` +
     [madridHome, madridProjects, madridCareer, skillsView, madridProfile][
       tab
     ]();
@@ -491,19 +491,24 @@ const milestones = employers
   )
   .reverse();
 let position = milestones.length - 1;
-let allRoles = false;
+let allRoles = true;
 function madridCareer() {
-  return `<div class="segments glass career-mode" role="radiogroup" aria-label="Career view">
-    ${["Time Machine", "All roles"].map((label, i) => `<label><input type="radio" name="career-mode" value="${i}" ${i === Number(allRoles) ? "checked" : ""}><span>${label}</span></label>`).join("")}
-  </div><div id="career-content"></div>`;
+  return '<div id="career-content"></div>';
 }
 function mountCareer() {
-  const selector = $(".career-mode");
-  selector.onchange = (event) => {
-    allRoles = event.target.value === "1";
+  const toggle = $("#layout");
+  toggle.title = allRoles ? "Show Time Machine" : "Show all roles";
+  toggle.setAttribute("aria-label", toggle.title);
+  toggle.innerHTML = allRoles
+    ? '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v5l3 2"/></svg>'
+    : '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h.5M4 12h.5M4 18h.5M9 6h11M9 12h11M9 18h11"/></svg>';
+  toggle.onclick = () => {
+    allRoles = !allRoles;
     mountCareer();
+    main.scrollTop = 0;
+    resetNavigation();
+    updateHeader();
   };
-  selector.style.setProperty("--segment", Number(allRoles));
   const content = $("#career-content");
   if (allRoles) {
     content.innerHTML = careerList();
@@ -513,7 +518,7 @@ function mountCareer() {
   content.innerHTML = `<div class="dial glass">
     <div class="dial-top">
       <button aria-label="Previous role" id="earlier">‹</button>
-      <div><strong id="year"></strong><small id="counter"></small></div>
+      <div><strong id="year"></strong><small id="counter" aria-live="polite"></small></div>
       <button aria-label="Next role" id="later">›</button>
     </div>
     <div class="ruler">
@@ -522,13 +527,22 @@ function mountCareer() {
     </div>
     <div class="ends"><span>2011</span><span>Drag to explore</span><span>Now</span></div>
   </div>
-  <div class="deck" aria-live="polite" aria-atomic="true"></div>`;
+  <div class="deck">${milestones
+    .map(
+      ({ id, name, role, dates, text }) => `
+    <article class="job glass" inert>
+      <div class="past-title" aria-hidden="true">${dates.slice(0, 8)} · ${name}</div>
+      <div class="employer">${employerIcon(id)}<div><h2>${name}</h2><small>${dates}</small></div></div>
+      <section><h3>${role}</h3><p>${text}</p></section>
+      <button class="more" data-tab="2" data-employer="${id}">View in full career ›</button>
+    </article>`,
+    )
+    .join("")}</div>`;
   const deck = $(".deck"),
     scrub = $("#scrub");
   function select(index) {
-    const direction = Math.sign(index - position);
     position = Math.min(last, Math.max(0, index));
-    const { id, name, role, dates, text } = milestones[position];
+    const { name, role, dates } = milestones[position];
     $("#year").textContent = dates.slice(4, 8);
     $("#counter").textContent =
       "Role " + (position + 1) + " of " + milestones.length;
@@ -539,22 +553,15 @@ function mountCareer() {
     content
       .querySelectorAll(".ruler i")
       .forEach((tick, i) => tick.classList.toggle("selected", i === position));
-    deck.innerHTML = `<article class="job glass">
-      <div class="employer">${employerIcon(id)}<div><h2>${name}</h2><small>${dates}</small></div></div>
-      <section><h3>${role}</h3><p>${text}</p></section>
-      <button class="more" data-tab="2" data-employer="${id}">View in full career ›</button>
-    </article>`;
-    if (direction && !reducedMotion.matches)
-      deck.firstElementChild.animate(
-        [
-          {
-            transform: `translateX(${direction * 24}px) scale(.96)`,
-            opacity: 0.65,
-          },
-          { transform: "none", opacity: 1 },
-        ],
-        { duration: 270, easing: "ease-out" },
-      );
+    // Keep each role in the same layer as the camera moves through the stack.
+    Array.from(deck.children).forEach((card, i) => {
+      const depth = position - i;
+      const plane = Math.max(-1, Math.min(4, depth));
+      card.inert = depth !== 0;
+      card.style.setProperty("--plane", plane);
+      card.classList.toggle("ahead", depth < 0);
+      card.classList.toggle("beyond", depth > 3);
+    });
   }
   select(position);
   scrub.oninput = () => select(scrub.valueAsNumber);
