@@ -30,7 +30,7 @@ const projects = [
   ],
   [
     "Cabify",
-    "Release engineering",
+    "Ride hailing and urban mobility",
     "I helped move builds to Bitrise and integrated it with self-hosted GitLab. During the migration, builds became about 35% shorter and success rates exceeded 95%. Parallel tests and nightly builds supported weekly releases.",
     "https://tech.cabify.com/blog/engineering/gitlab-bitrise-together-but-not-mixed.html",
     "Read my engineering article",
@@ -38,7 +38,7 @@ const projects = [
   ],
   [
     "Super",
-    "Core Native",
+    "Sports betting and digital entertainment",
     "I migrated 60% of an iOS codebase of over a million lines to Swift 6. On Core Native, I work on performance, stability and the tools developers use across markets.",
     apps + "ro/app/superbet-sports-betting/id1314878525",
     "View Superbet on the App Store",
@@ -58,7 +58,7 @@ const projects = [
   ),
   [
     "Fever",
-    "Event discovery",
+    "Live events and ticketing",
     "I built native features for event discovery and used A/B tests to evaluate changes.",
     apps + "es/app/fever-ocio-y-eventos/id497702817",
     "View on the App Store",
@@ -66,7 +66,7 @@ const projects = [
   ],
   [
     "Job&Talent",
-    "Job search",
+    "Hiring and workforce management",
     "I built iOS features to help job seekers finish the hiring process.",
     apps + "es/app/job-talent/id665060895",
     "View on the App Store",
@@ -74,7 +74,7 @@ const projects = [
   ],
   [
     "Aplazame",
-    "Payments",
+    "Consumer financing and payments",
     "I built the first version of the native iOS checkout SDK.",
     "https://aplazame.com/en/docs/api/sdk-ios/",
     "Read the SDK documentation",
