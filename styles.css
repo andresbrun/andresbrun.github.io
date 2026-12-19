@@ -116,7 +116,6 @@ main {
   overscroll-behavior: contain;
 }
 header,
-.wide,
 .row {
   display: flex;
   justify-content: space-between;
@@ -314,14 +313,12 @@ article,
   font-size: 18px;
   flex: none;
 }
-.row span,
-.wide span {
+.row span {
   flex: 1;
   font-size: 16px;
   font-weight: 650;
 }
-.row small,
-.wide small {
+.row small {
   font-weight: 400;
   margin-top: 2px;
 }
@@ -428,11 +425,6 @@ dialog p {
   border-radius: 18px;
   scroll-snap-align: start;
 }
-.widgets strong {
-  display: block;
-  font-size: 9cqw;
-  letter-spacing: -0.05em;
-}
 .time {
   text-align: center;
   margin: 10px 0 20px;
@@ -441,30 +433,6 @@ dialog p {
 .time strong {
   font-size: 20cqw;
   line-height: 1;
-}
-.widgets {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.widgets button {
-  text-align: left;
-  padding: 18px;
-  font-size: 14px;
-  font-weight: 600;
-}
-.widgets .wide {
-  grid-column: span 2;
-}
-.wide img {
-  width: 58px;
-  height: 58px;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 20px;
-}
-.wide .portrait {
-  border-radius: 50%;
 }
 @media (prefers-reduced-motion: no-preference) {
   .phone::after {
@@ -538,44 +506,6 @@ dialog p {
 }
 .night main :is(.group, .job, .bio, .about) {
   border-radius: 24px;
-}
-.night .widgets {
-  gap: 10px;
-}
-.night .widgets button {
-  padding: 15px;
-  border-radius: 25px;
-}
-.night .wide img {
-  height: 46px;
-  width: 46px;
-  border-radius: 13px;
-}
-.night .wide .portrait {
-  border-radius: 50%;
-  width: 56px;
-  height: 56px;
-}
-.night .intro span {
-  font-size: clamp(16px, 4.7cqw, 20px);
-}
-.night .wide small {
-  font-size: 14px;
-  color: #e5e6ef;
-}
-.night .metric {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  line-height: 1.28;
-}
-.night .metric strong {
-  color: #ffdaa4;
-  line-height: 1.4;
-}
-.night .wide svg {
-  width: 46px;
-  stroke: var(--accent);
 }
 .night .employer {
   display: flex;
@@ -711,10 +641,10 @@ dialog h2:has(wbr) {
   padding: 5px 12px;
   border-radius: 14px;
 }
-.night[data-appearance="light"] :is(.time, .metric strong) {
+.night[data-appearance="light"] .time {
   color: #783405;
 }
-.night[data-appearance="light"] :is(.wide small, .job small, article p) {
+.night[data-appearance="light"] :is(.job small, article p) {
   color: #232a39;
 }
 .night[data-appearance="light"] .job section {
@@ -1061,20 +991,153 @@ dialog label {
   margin: 0 0 18px;
   font-size: 15px;
 }
-.home-intro {
+.selected {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+}
+.byline {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  padding: 10px 15px;
+  border-radius: 23px;
+}
+.byline {
+  font-size: clamp(14px, 4cqw, 17px);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.byline small {
+  margin-top: 3px;
+  font-weight: 450;
+  letter-spacing: normal;
+}
+.byline .portrait {
+  width: 42px;
+  height: 42px;
+}
+.work-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  text-shadow: 0 1px 5px #000b;
+}
+.work-heading h2 {
+  margin: 0;
+  font-size: 23px;
+}
+.work-heading button {
+  min-height: 44px;
+  font-weight: 650;
+  font-size: 14px;
+  color: #ffe0b6;
+  text-shadow: inherit;
+}
+[data-appearance="light"] .work-heading {
+  text-shadow: 0 1px 4px #fff;
+}
+[data-appearance="light"] .work-heading button {
+  color: #753000;
+}
+@container (max-width: 360px) {
+  .byline {
+    padding: 12px;
+    gap: 9px;
+    grid-template-columns: 36px 1fr auto;
+  }
+  .byline .portrait {
+    width: 36px;
+    height: 36px;
+  }
+}
+.byline-summary {
   grid-column: 1 / -1;
-  padding: 16px;
-  border-radius: 25px;
-}
-.night .home-intro .intro {
-  width: 100%;
-  padding: 0;
-  border-radius: 12px;
-}
-.home-intro p {
-  margin: 12px 0 14px;
   font-size: 15px;
   line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: normal;
+  padding-bottom: 4px;
+}
+.selected > * {
+  min-width: 0;
+}
+.expertise {
+  border-radius: 26px;
+  margin-bottom: 6px;
+}
+.expertise details + details {
+  border-top: 1px solid #9898984d;
+}
+.expertise summary {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  cursor: pointer;
+  padding: 15px;
+}
+.expertise summary::-webkit-details-marker {
+  display: none;
+}
+.expertise summary::after {
+  content: "+";
+  font-size: 23px;
+  margin-left: auto;
+  color: var(--accent);
+}
+.expertise details[open] summary::after {
+  content: "−";
+}
+.expertise summary img {
+  height: 38px;
+  width: 38px;
+}
+.expertise summary strong {
+  display: block;
+  letter-spacing: -0.03em;
+}
+.expertise small {
+  font-weight: 450;
+  margin-top: 3px;
+}
+.expertise section {
+  padding: 0 18px 8px;
+}
+.expertise h3 {
+  font-size: 18px;
+  line-height: 1.23;
+  letter-spacing: -0.03em;
+}
+.expertise p {
+  font-size: 14px;
+  margin: 6px 0 0;
+}
+.expertise button {
+  color: var(--accent);
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+}
+@container (max-width: 355px) {
+  .expertise summary {
+    padding: 13px;
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .expertise details[open] section {
+    animation: openStory 0.26s ease-out;
+  }
+  @keyframes openStory {
+    from {
+      transform: translateY(-7px);
+      opacity: 0;
+    }
+  }
 }
 .home-actions {
   display: flex;
@@ -1100,23 +1163,13 @@ dialog label {
   margin-top: 12px;
   padding-inline: 24px;
 }
-.night #quick-contact {
-  background: color-mix(in srgb, currentColor 12%, transparent);
-}
+
 .copy-url {
   min-height: 44px;
   width: 100%;
   color: var(--accent);
   font-weight: 600;
   overflow-wrap: anywhere;
-}
-.island-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: white;
-}
-.expanded .island-label {
-  display: none;
 }
 #layout.time-toggle {
   display: flex;

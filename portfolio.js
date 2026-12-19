@@ -105,6 +105,20 @@ const projects = [
     "View on GitHub",
     "#344468",
   ],
+  [
+    "Live Activities",
+    "Cabify · December 2025",
+    "Riders had to reopen Cabify to check their ride. Two attempts to keep updates running from the phone had proved unreliable.",
+    "#projects/cabify",
+    "Explore Cabify CI/CD ›",
+  ],
+  [
+    "AI coding agents",
+    "Cabify · Developer tools",
+    "Engineers were writing similar instructions for their coding agents independently. Useful fixes often stayed in one person’s editor.",
+    "#projects/super",
+    "Explore my work at Super ›",
+  ],
 ];
 function repository(name, stars, description, color) {
   return [
@@ -203,6 +217,28 @@ function projectStory(i, copy, launch) {
         "Could we run iOS CI/CD in-house?",
         "I led the investigation, designed the architecture and planned a proof of concept. We tested how to manage our own Mac build machines and confirmed that running the pipeline in-house was technically feasible.",
       );
+  } else if (i === 11) {
+    story =
+      section("Checking a ride at a glance", copy) +
+      section(
+        "Moving updates to the server",
+        "I proposed a dedicated service and defined how it would report each ride state with a backend engineer. I owned the iOS implementation, from registering push tokens to rendering ride updates on screen.",
+      ) +
+      section(
+        "Full rollout",
+        "In December 2025 we reached 100% of eligible riders. They could follow their ride on the Lock Screen or Dynamic Island without opening Cabify.",
+      );
+  } else if (i === 12) {
+    story =
+      section("One team, different instructions", copy) +
+      section(
+        "Shared skills",
+        "I created a versioned library of reusable agent instructions for our Rider team. I set them up to sync automatically to developers’ editors across iOS, Android and backend engineering.",
+      ) +
+      section(
+        "Applying the approach to Swift 6",
+        "I migrated one module by hand and turned the recurring changes into an agent skill. Engineers reviewed architectural decisions as we moved more than 400,000 lines of code to Swift 6.",
+      );
   } else if (i === 2) {
     story =
       section("Swift 6 across a million lines", copy) +
@@ -243,9 +279,11 @@ function detail(i, launch = false) {
   const story = projectStory(i, copy, launch);
   const actions = launch
     ? '<button data-id="1" class="out">Explore Cabify CI/CD ›</button>'
-    : link(url, label);
+    : url.startsWith("#projects/")
+      ? `<button class="out" data-id="${projectHashes.indexOf(url)}">${label}</button>`
+      : link(url, label);
   sheet.innerHTML =
-    `<button class="close" aria-label="Close">×</button>${i === 0 ? linnetIcon : ""}<small>${tag}</small><h2 id="heading">${projectTitle(i)}</h2>${story}${actions}` +
+    `<button class="close" aria-label="Close">×</button>${i === 0 ? linnetIcon : ""}<small>${tag}</small><h2 id="heading">${launch ? "App launch time" : i === 1 ? "Cabify CI/CD" : i === 2 ? "Swift 6 at Super" : projectTitle(i)}</h2>${story}${actions}` +
     (i === 0
       ? `<div class="tour">${screens.map((s) => `<img alt="Linnet ${s.slice(3).replaceAll("_", " ")}" src="assets/${s}.webp">`).join("")}</div>`
       : i === 1 && !launch
@@ -565,42 +603,99 @@ function employerIcon(id) {
 }
 const cvLink =
   '<a class="download" href="assets/Andres-Brun-CV.pdf" download>Download CV ↓</a>';
+const selectedWork = [
+  {
+    id: 2,
+    skill: "Platform engineering",
+    subtitle: "Swift 6 migration · 2026",
+    question: "How do you modernize a million lines of code?",
+    answer:
+      "At Super I’m leading the adoption of Swift 6. I migrated 60% of a codebase shared by apps across markets.",
+  },
+  {
+    id: 12,
+    skill: "AI & developer tools",
+    subtitle: "AI coding agents · 2025",
+    question: "How can teams share what works with AI?",
+    answer:
+      "I built a versioned library of coding agent skills for iOS, Android and backend engineers. Updates synced to their editors so a fix could reach the whole team.",
+  },
+  {
+    id: 1,
+    skill: "CI/CD",
+    subtitle: "Weekly releases · 2019–2025",
+    question: "How did we move from monthly to weekly releases?",
+    answer:
+      "I worked with QA to automate regression tests and helped move iOS builds to Bitrise. Parallel tests gave us a release decision in 25 minutes. I also planned and led a proof of concept that confirmed we could run iOS CI/CD in-house.",
+  },
+  {
+    id: 11,
+    skill: "Native iOS experiences",
+    subtitle: "Live Activities · 2025",
+    question: "Can riders follow a trip without opening the app?",
+    answer:
+      "After two attempts that relied on the phone for updates, I proposed a dedicated service and built the iOS experience for the Lock Screen and Dynamic Island.",
+  },
+  {
+    id: 0,
+    skill: "Product ownership",
+    subtitle: "Linnet · Independent · 2026",
+    question: "How do you take an idea to the App Store?",
+    answer:
+      "I built Linnet to remember birthdays and everyday follow-ups. I shipped it on iPhone, iPad, Mac and Apple Watch with private iCloud sync.",
+  },
+];
+const projectIcons = {
+  1: "cabify",
+  2: "super",
+  5: "feverup",
+  6: "job",
+  7: "aplazame",
+  11: "cabify",
+  12: "cabify",
+};
 function madridHome() {
-  return `<div class="widgets">
-    <section class="glass home-intro">
-      <button class="wide intro" data-tab="4">${portrait}<span>iOS &amp; Mobile Product Engineer<small>Madrid &amp; Berlin · iOS since 2011</small></span>›</button>
-      <p>I test product ideas with real users and help iOS teams ship faster with AI agents and automated tests.</p>
-      <div class="home-actions">${cvLink}<button id="quick-contact">Get in touch</button></div>
-    </section>
-    <button class="glass metric" data-id="1" data-launch>Cabify<strong>~2 sec</strong>faster app launch for riders</button>
-    <button class="glass metric" data-id="1">Cabify<strong>~35%</strong>shorter builds for engineers</button>
-    <button class="glass wide" data-id="2">${employerIcon("super")}<span>Agentic AI &amp; team leadership<small>I set guardrails for coding agents and redesigned how 36 iOS engineers share knowledge.</small></span>›</button>
-    <button class="glass wide" data-id="0">${linnetIcon}<span>From idea to App Store<small>I built and shipped Linnet across four Apple platforms.</small></span>›</button>
-    <button class="glass wide" data-tab="2" data-employer="wimdu">${icon(2)}<span>Working in Berlin<small>From owning Quandoo’s booking app to leading iOS at Wimdu.</small></span>›</button>
-  </div>`;
+  return `<section class="selected">
+    <button class="byline glass" data-tab="4">
+      ${portrait}<span>iOS &amp; Mobile Product Engineer<small>Madrid &amp; Berlin · iOS since 2011</small></span>›
+      <span class="byline-summary">I test product ideas with real users and help mobile teams ship faster with AI agents and automated tests.</span>
+    </button>
+    <div class="work-heading"><h2>Work by skill</h2><button data-tab="1">All projects ›</button></div>
+    <div class="expertise glass">${selectedWork
+      .map(
+        ({ id, skill, subtitle, question, answer }, i) => `
+      <details name="strength" ${i === 0 ? "open" : ""}>
+        <summary>${id === 0 ? linnetIcon : employerIcon(projectIcons[id])}<span><strong>${skill}</strong><small>${subtitle}</small></span></summary>
+        <section><h3>${question}</h3><p>${answer}</p><button data-id="${id}">Read case study ›</button></section>
+      </details>`,
+      )
+      .join("")}</div>
+    <div class="home-actions">${cvLink}<button class="glass" id="quick-contact">Get in touch</button></div>
+  </section>`;
 }
 function madridProjects() {
   return [
-    ["Personal Project", [0]],
-    ["Professional Apps", [2, 1, 5, 6, 7]],
-    ["Open Projects", [3, 4, 10, 8, 9]],
+    ["Apps & features", [0, 11, 5, 6]],
+    ["Platforms & tools", [2, 12, 1, "launch", 7]],
+    ["Open projects", [3, 4, 10, 8, 9]],
   ]
     .map(
-      ([title, items]) =>
-        `<h2 class="section">${title}</h2><div class="group glass">${items
-          .map((i) => {
-            const id = {
-              1: "cabify",
-              2: "super",
-              5: "feverup",
-              6: "job",
-              7: "aplazame",
-            }[i];
-            return id
-              ? `<button class="row" data-id="${i}">${employerIcon(id)}<span>${projectTitle(i)}<small>${projects[i][1]}</small></span>›</button>`
-              : row(i);
-          })
-          .join("")}</div>`,
+      ([title, items]) => `
+    <h2 class="section">${title}</h2><div class="group glass">${items
+      .map((key) => {
+        const launch = key === "launch";
+        const i = launch ? 1 : key;
+        if (!projectIcons[i]) return row(i);
+        const [name, subtitle] = launch
+          ? ["App launch time", "Cabify · iOS performance"]
+          : {
+              1: ["Weekly releases", "Cabify · CI/CD"],
+              2: ["Swift 6 migration", "Super · Mobile platform"],
+              7: ["Aplazame", "iOS checkout SDK"],
+            }[i] || projects[i];
+        return `<button class="row" data-id="${i}" ${launch ? "data-launch" : ""}>${employerIcon(projectIcons[i])}<span>${name}<small>${subtitle}</small></span>›</button>`;
+      })
+      .join("")}</div>`,
     )
     .join("");
 }
