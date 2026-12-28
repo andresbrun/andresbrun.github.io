@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DrummerBoy — Tap the table</title>
+    <meta
+      name="description"
+      content="Turn your tabletop into a drum kit. Play 13 tracks and 10 rhythm lessons in DrummerBoy, an offline rhythm game for iPhone."
+    />
+    <meta name="theme-color" content="#0c0c0e" />
+    <link rel="icon" href="assets/mark.svg" />
+    <link
+      rel="preload"
+      href="assets/anton.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body id="top">
+    <header class="wrap">
+      <a class="brand" href="#top"
+        ><img src="assets/mark.svg" alt="" />DrummerBoy</a
+      >
+      <nav>
+        <a href="#play">How to play</a><a href="#tracks">Tracklist</a>
+        <button class="outline" data-open="kit">
+          <svg width="21" height="22" viewBox="0 0 22 22" aria-hidden="true">
+            <path
+              d="M2 9v4m4-8v12m5-16v20m5-15v10m4-8v6"
+              stroke="currentColor"
+              stroke-width="2.3"
+            /></svg
+          >Try the drums
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero wrap">
+        <div class="copy">
+          <div class="label">
+            <svg
+              width="15"
+              height="21"
+              viewBox="0 0 15 21"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <rect x="1" y="1" width="13" height="19" rx="3" />
+              <path d="M5 17h5" /></svg
+            >Rhythm game for iPhone
+          </div>
+          <h1>
+            Tap the<br /><span
+              >table.<svg viewBox="0 0 400 35" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M1 23Q145 -4 387 6L376 9L399 12Q181 11 35 33L42 29L6 34L14 30L0 30Z"
+                /></svg
+            ></span>
+          </h1>
+          <p>
+            Turn any table into a drum kit. Tap along with your hands or play
+            right on your iPhone.
+          </p>
+          <button class="primary" data-open="film">
+            <span class="triangle"></span>Watch trailer <small>0:23</small>
+          </button>
+        </div>
+        <div class="art">
+          <svg class="waves" viewBox="0 0 1100 680" aria-hidden="true">
+            <defs>
+              <linearGradient id="pulse">
+                <stop stop-color="#ddff2e" stop-opacity="0" />
+                <stop offset=".18" stop-color="#ddff2e" />
+                <stop offset=".54" stop-color="#c5a0ff" />
+                <stop offset="1" stop-color="#b591ff" />
+              </linearGradient>
+            </defs>
+            <g stroke="url(#pulse)" fill="none"></g>
+          </svg>
+          <div class="phone">
+            <img
+              src="assets/round.png"
+              alt="Overworld Trail game screen with kick circles and snare diamonds falling toward the hit line"
+            /><i></i>
+          </div>
+          <button
+            class="note kick"
+            data-hit="0"
+            aria-label="Play kick"
+          ></button>
+          <button
+            class="note snare"
+            data-hit="1"
+            aria-label="Play snare"
+          ></button>
+          <svg class="rays" viewBox="0 0 100 90" aria-hidden="true">
+            <path
+              fill="#f8f8ed"
+              d="M63 63L49 4L62 1L70 61ZM75 64L88 20L98 25L81 67ZM53 77L0 50L8 38L57 70Z"
+            />
+          </svg>
+        </div>
+      </section>
+      <div class="band">
+        <div>
+          13 tracks <b>✳</b> 10 rhythm lessons <b>✳</b> 2 ways to play
+          <b>✳</b> Fully offline <b>✳</b> No account <b>✳</b>
+        </div>
+      </div>
+      <section id="play" class="wrap details">
+        <h2>How to play</h2>
+        <div class="steps">
+          <article>
+            <img
+              loading="lazy"
+              src="assets/clear-space.png"
+              alt="Track picker showing the two hand positions"
+            />
+            <h3>01 &nbsp; Pick a song</h3>
+            <p>
+              Swipe through the tracks. Watch the hands play the pattern, then
+              choose Screen taps or Table taps.
+            </p>
+          </article>
+          <article>
+            <img
+              loading="lazy"
+              src="assets/round.png"
+              alt="Lime kick and lilac snare lanes"
+            />
+            <h3>02 &nbsp; Find the beat</h3>
+            <p>
+              Tap as each note hits the line. On screen, play kick on the left
+              and snare on the right. For table play, lay your phone flat and
+              calibrate your taps first.
+            </p>
+          </article>
+          <article>
+            <img
+              loading="lazy"
+              src="assets/lesson.png"
+              alt="DrummerBoy rhythm lesson"
+            />
+            <h3>03 &nbsp; Build a streak</h3>
+            <p>
+              Keep a combo going to beat your best score. For extra practice,
+              slow down a lesson and play along with the metronome.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="tracks" class="wrap details">
+        <h2>Tracklist</h2>
+        <ol></ol>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#top"
+        ><img src="assets/mark.svg" alt="" />DrummerBoy</a
+      ><button data-open="film">Watch trailer ↗</button>
+    </footer>
+    <dialog id="film" aria-label="DrummerBoy trailer">
+      <button class="close" aria-label="Close trailer">×</button
+      ><video
+        controls
+        playsinline
+        preload="none"
+        src="assets/redline.mp4"
+        aria-label="Simulated table taps in time with Redline, a guitar rock track at 104 BPM"
+      ></video>
+    </dialog>
+    <dialog id="kit" aria-labelledby="kit-title">
+      <button class="close" aria-label="Close drums">×</button>
+      <h2 id="kit-title">Try the drums</h2>
+      <p>Tap the pads or press F and J.</p>
+      <div class="pads">
+        <button data-hit="0">● &nbsp; Kick <kbd>F</kbd></button
+        ><button data-hit="1">◆ &nbsp; Snare <kbd>J</kbd></button>
+      </div>
+    </dialog>
+  </body>
+</html>
