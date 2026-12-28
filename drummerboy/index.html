@@ -6,7 +6,7 @@
     <title>DrummerBoy — Tap the table</title>
     <meta
       name="description"
-      content="Turn your tabletop into a drum kit. Play 13 tracks and 10 rhythm lessons in DrummerBoy, an offline rhythm game for iPhone."
+      content="Learn to drum with 10 guided rhythm lessons, then play along to 13 tracks on your tabletop or iPhone."
     />
     <meta name="theme-color" content="#0c0c0e" />
     <link rel="icon" href="assets/mark.svg" />
@@ -26,7 +26,7 @@
         ><img src="assets/mark.svg" alt="" />DrummerBoy</a
       >
       <nav>
-        <a href="#play">How to play</a><a href="#tracks">Tracklist</a>
+        <a href="#play">Learn to play</a><a href="#tracks">Tracklist</a>
         <button class="outline" data-open="kit">
           <svg width="21" height="22" viewBox="0 0 22 22" aria-hidden="true">
             <path
@@ -65,8 +65,7 @@
             ></span>
           </h1>
           <p>
-            Turn any table into a drum kit. Tap along with your hands or play
-            right on your iPhone.
+            Learn a beat on your iPhone, then turn your table into a drum kit.
           </p>
           <button class="primary" data-open="film">
             <span class="triangle"></span>Watch trailer <small>0:23</small>
@@ -110,24 +109,25 @@
       </section>
       <div class="band">
         <div>
-          13 tracks <b>✳</b> 10 rhythm lessons <b>✳</b> 2 ways to play
+          10 rhythm lessons <b>✳</b> 13 tracks <b>✳</b> 2 ways to play
           <b>✳</b> Fully offline <b>✳</b> No account <b>✳</b>
         </div>
       </div>
       <section id="play" class="wrap details">
-        <h2>How to play</h2>
+        <h2>Learn to play</h2>
         <div class="steps">
           <article>
             <img
               loading="lazy"
-              src="assets/clear-space.png"
-              alt="Track picker showing the two hand positions"
+              src="assets/lesson.png"
+              alt="Rhythm lesson with a beat grid and tempo control"
             />
-            <h3>01 &nbsp; Pick a song</h3>
+            <h3>01 &nbsp; Hear the pattern</h3>
             <p>
-              Swipe through the tracks. Watch the hands play the pattern, then
-              choose Screen taps or Table taps.
+              Pick one of 10 lessons. Start with a rock backbeat at 60 BPM and
+              count along as the beats light up.
             </p>
+            <button class="practice" data-open="kit">Try the backbeat ↗</button>
           </article>
           <article>
             <img
@@ -135,23 +135,22 @@
               src="assets/round.png"
               alt="Lime kick and lilac snare lanes"
             />
-            <h3>02 &nbsp; Find the beat</h3>
+            <h3>02 &nbsp; Play it back</h3>
             <p>
-              Tap as each note hits the line. On screen, play kick on the left
-              and snare on the right. For table play, lay your phone flat and
-              calibrate your taps first.
+              Watch the pads play twice. Then take over for five loops with the
+              metronome. Tap kick on the left and snare on the right.
             </p>
           </article>
           <article>
             <img
               loading="lazy"
-              src="assets/lesson.png"
-              alt="DrummerBoy rhythm lesson"
+              src="assets/clear-space.png"
+              alt="Track picker showing the two hand positions"
             />
-            <h3>03 &nbsp; Build a streak</h3>
+            <h3>03 &nbsp; Take it to a song</h3>
             <p>
-              Keep a combo going to beat your best score. For extra practice,
-              slow down a lesson and play along with the metronome.
+              Choose a track and follow the hands. Play on screen, or lay your
+              phone flat and calibrate your taps to play on the table.
             </p>
           </article>
         </div>
@@ -178,8 +177,15 @@
     </dialog>
     <dialog id="kit" aria-labelledby="kit-title">
       <button class="close" aria-label="Close drums">×</button>
-      <h2 id="kit-title">Try the drums</h2>
-      <p>Tap the pads or press F and J.</p>
+      <h2 id="kit-title">Rock backbeat</h2>
+      <p>
+        Count evenly. Play kick on 1 and 3, snare on 2 and 4. Tap the pads or
+        press F and J.
+      </p>
+      <div class="count">
+        <span aria-current="step">1 Kick</span><span>2 Snare</span>
+        <span>3 Kick</span><span>4 Snare</span>
+      </div>
       <div class="pads">
         <button data-hit="0">● &nbsp; Kick <kbd>F</kbd></button
         ><button data-hit="1">◆ &nbsp; Snare <kbd>J</kbd></button>
