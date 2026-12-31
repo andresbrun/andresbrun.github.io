@@ -3,29 +3,39 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>DrummerBoy · App privacy policy</title>
+    <title>Drummer Boy · App privacy policy</title>
     <link rel="icon" href="assets/mark.svg">
     <style>
       @font-face { font-family: Anton; src: url(assets/anton.ttf); font-display: swap }
       body { background: #0c0c0e; color: #faf9ef; font: 1.125rem/1.6 system-ui, sans-serif; margin: auto; max-width: 39rem; padding: 3rem 6vw 5rem }
       a { color: #ddff2e; text-underline-offset: .25em }
-      a img { width: 2rem; margin-right: .65rem; vertical-align: middle }
+      a img { width: min(12rem, 100%); height: auto; vertical-align: middle }
       h1 { font: 400 clamp(2.6rem, 9vw, 5rem)/1.14 Anton, sans-serif; text-transform: uppercase; margin: 3rem 0 0 }
       h2 { font-size: 1.35rem; margin: 2rem 0 .4rem; color: #bfa1ff }
       p { margin: .5rem 0 }
     </style>
   </head>
   <body>
-    <a href="./"><img src="assets/mark.svg" alt="">DrummerBoy</a>
+    <a href="./"><img src="assets/drummer-boy.svg" alt="Drummer Boy" width="550" height="145"></a>
     <main>
       <h1>App privacy policy</h1>
       <p>DrummerBoy for iPhone · Version 1.3</p>
       <h2>Offline play</h2>
-      <p>DrummerBoy works without an account. It does not collect personal data, track you, or include ads or analytics.</p>
+      <p>DrummerBoy works without an account. It has no ads, analytics or tracking.</p>
       <h2>Table taps</h2>
       <p>Table mode uses the accelerometer to detect vibrations. DrummerBoy processes these readings on your device and does not save or transmit them. It does not use your microphone.</p>
       <h2>Saved progress</h2>
-      <p>Your scores, lesson progress and settings stay on this device. Deleting the app removes its local data.</p>
+      <p>Your offline scores, lesson progress and settings stay on this device. Deleting the app removes its local data.</p>
+      <h2>Community</h2>
+      <p>Community uses the YouTube player and signs you in anonymously with Supabase. Your device keeps a sign-in token in Keychain. Supabase associates chart plays, ratings, reports and completed rounds with your player ID. Each completed round sends a chart ID, round ID and points. Other players see round counts, average scores, aggregate ratings and each player’s best completed score and rank per rhythm.</p>
+      <h2>Public profile</h2>
+      <p>You can play as a guest. Saving a profile sends your display name and optional cropped photo to Supabase. Other players see them on leaderboards, including past scores. The app caches your profile on this device. Choose Profile, Edit profile, then Remove public profile to remove your name and photo from leaderboards. This keeps your scores anonymous and leaves previously published rhythm credits unchanged.</p>
+      <h2>Creator Studio</h2>
+      <p>Studio saves your takes on this device. When you publish a rhythm, Supabase stores a draft identifier, your chosen title and display name, the YouTube video ID, difficulty and tap timings. Other players can see the published details and play your rhythm. To withdraw it, open Community and choose Mine. Deleting a local take does not withdraw it. The server retains withdrawn records.</p>
+      <h2>Game Center</h2>
+      <p>Apple handles Game Center sign-in. If you enable sync in Your trail, DrummerBoy saves your Game Center player ID locally and sends achievement progress to Apple. Turning off sync or deleting the app leaves achievements in Game Center.</p>
+      <h2 id="website">Website rankings</h2>
+      <p>Opening the live catalog starts an anonymous Supabase guest session separate from the iPhone app. This tab stores the session until you close it. Supabase receives your searches, filters and requests for rankings. The website displays public chart details, player names and scores. Browsing does not submit plays, ratings or scores.</p>
       <h2>External links</h2>
       <p>Music credits open third-party websites in your browser. Their privacy policies apply when you visit them.</p>
     </main>

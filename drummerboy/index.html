@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>DrummerBoy — Tap the table</title>
+    <title>Drummer Boy — Tap the table</title>
     <meta
       name="description"
-      content="Learn to drum with 10 guided rhythm lessons, then play along to 13 tracks on your tabletop or iPhone."
+      content="Learn drums on iPhone with 10 lessons and 18 offline songs. Record rhythms in Studio, browse community songs and check live leaderboards."
     />
     <meta name="theme-color" content="#0c0c0e" />
     <link rel="icon" href="assets/mark.svg" />
@@ -19,14 +19,20 @@
     />
     <link rel="stylesheet" href="style.css" />
     <script defer src="app.js"></script>
+    <script type="module" src="community.js"></script>
   </head>
   <body id="top">
     <header class="wrap">
       <a class="brand" href="#top"
-        ><img src="assets/mark.svg" alt="" />DrummerBoy</a
-      >
+        ><img
+          src="assets/drummer-boy.svg"
+          width="550"
+          height="145"
+          alt="Drummer Boy"
+      /></a>
       <nav>
-        <a href="#play">Learn to play</a><a href="#tracks">Tracklist</a>
+        <a href="#play">Learn</a><a href="#studio">Studio</a
+        ><a href="#community">Community</a><a href="#tracks">Tracks</a>
         <button class="outline" data-open="kit">
           <svg width="21" height="22" viewBox="0 0 22 22" aria-hidden="true">
             <path
@@ -56,20 +62,22 @@
             >Rhythm game for iPhone
           </div>
           <h1>
-            Tap the<br /><span
-              >table.<svg viewBox="0 0 400 35" aria-hidden="true">
-                <path
-                  fill="currentColor"
-                  d="M1 23Q145 -4 387 6L376 9L399 12Q181 11 35 33L42 29L6 34L14 30L0 30Z"
-                /></svg
-            ></span>
+            <img
+              src="assets/tap-the-table.svg"
+              width="1160"
+              height="703"
+              alt="Tap the table."
+              fetchpriority="high"
+            />
           </h1>
           <p>
-            Learn a beat on your iPhone, then turn your table into a drum kit.
+            Learn a beat on your iPhone. Play it on your table or record a
+            rhythm of your own.
           </p>
           <button class="primary" data-open="film">
             <span class="triangle"></span>Watch trailer <small>0:23</small>
           </button>
+          <a class="jump" href="#community">Community rankings ↓</a>
         </div>
         <div class="art">
           <svg class="waves" viewBox="0 0 1100 680" aria-hidden="true">
@@ -85,8 +93,8 @@
           </svg>
           <div class="phone">
             <img
-              src="assets/round.png"
-              alt="Overworld Trail game screen with kick circles and snare diamonds falling toward the hit line"
+              src="assets/home.png"
+              alt="Home screen with drumming hands, the Redline track and difficulty selector"
             /><i></i>
           </div>
           <button
@@ -109,8 +117,10 @@
       </section>
       <div class="band">
         <div>
-          10 rhythm lessons <b>✳</b> 13 tracks <b>✳</b> 2 ways to play
-          <b>✳</b> Fully offline <b>✳</b> No account <b>✳</b>
+          10 rhythm lessons <b aria-hidden="true">✦</b> 18 offline songs
+          <b aria-hidden="true">✦</b> 2 ways to play
+          <b aria-hidden="true">✦</b> Creator Studio
+          <b aria-hidden="true">✦</b> Live rankings <b aria-hidden="true">✦</b>
         </div>
       </div>
       <section id="play" class="wrap details">
@@ -124,8 +134,8 @@
             />
             <h3>01 &nbsp; Hear the pattern</h3>
             <p>
-              Pick one of 10 lessons. Start with a rock backbeat at 60 BPM and
-              count along as the beats light up.
+              Try a rock backbeat. Listen to the drums alone, then switch to the
+              full band. Slow it down to 60 BPM or work up to 110.
             </p>
             <button class="practice" data-open="kit">Try the backbeat ↗</button>
           </article>
@@ -133,7 +143,7 @@
             <img
               loading="lazy"
               src="assets/round.png"
-              alt="Lime kick and lilac snare lanes"
+              alt="Falling kick and snare notes during a round"
             />
             <h3>02 &nbsp; Play it back</h3>
             <p>
@@ -144,28 +154,126 @@
           <article>
             <img
               loading="lazy"
-              src="assets/clear-space.png"
-              alt="Track picker showing the two hand positions"
+              src="assets/home.png"
+              alt="Animated hands and Redline difficulty selector"
             />
             <h3>03 &nbsp; Take it to a song</h3>
             <p>
-              Choose a track and follow the hands. Play on screen, or lay your
-              phone flat and calibrate your taps to play on the table.
+              Start with Daylight on Easy. Follow the hands, then play on screen
+              or lay your phone flat and calibrate your tabletop taps.
             </p>
           </article>
         </div>
       </section>
+      <section id="studio" class="wrap details studio">
+        <div class="studio-art">
+          <img
+            src="assets/studio.png"
+            alt="Studio recording setup with a video link and Record rhythm button"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <div class="label">Creator Studio</div>
+          <h2>Make your <br />own rhythm.</h2>
+          <p>
+            Choose a YouTube video you have permission to use. Tap kick and
+            snare as it plays, then adjust the timing and play your take back.
+          </p>
+          <p>
+            Keep it on your iPhone or publish it with a difficulty level so
+            friends can try to beat your score.
+          </p>
+          <a class="jump" href="#community">Explore community songs ↓</a>
+        </div>
+      </section>
+      <section id="community" class="wrap details">
+        <div class="label">Online play</div>
+        <h2>Community songs</h2>
+        <p class="intro">
+          Find a rhythm to play in the app. Each version has its own difficulty,
+          star rating and leaderboard.
+        </p>
+        <div id="preview">
+          <div class="examples">
+            <div>
+              <strong>DtMF</strong>Bad Bunny<span>Hard · 138 hits</span>
+            </div>
+            <div>
+              <strong>Billie Jean</strong>Michael Jackson<span
+                >Medium · 140 hits</span
+              >
+            </div>
+            <div>
+              <strong>Starboy</strong>The Weeknd feat. Daft Punk<span
+                >Medium · 119 hits</span
+              >
+            </div>
+          </div>
+          <button class="primary" id="browse">
+            Browse songs &amp; rankings →
+          </button>
+          <p class="notice">
+            Opens a live catalog with an anonymous Supabase session in this tab.
+            <a href="privacy.html#website">Privacy</a>
+          </p>
+        </div>
+        <div id="catalog" hidden>
+          <form id="filters">
+            <input
+              type="search"
+              aria-label="Song or creator"
+              placeholder="Search songs or creators"
+              maxlength="100"
+            />
+            <select aria-label="Difficulty">
+              <option value="">All levels</option>
+              <option>Easy</option>
+              <option>Medium</option>
+              <option>Hard</option>
+            </select>
+            <select aria-label="Sort songs">
+              <option>Newest</option>
+              <option>Top rated</option>
+            </select>
+            <button class="outline">Search</button>
+          </form>
+          <div id="status" role="status"></div>
+          <div id="songs"></div>
+          <button id="more" class="outline" hidden>Show more songs</button>
+        </div>
+      </section>
       <section id="tracks" class="wrap details">
-        <h2>Tracklist</h2>
+        <div class="label">Easy · Medium · Hard</div>
+        <h2>18 offline songs</h2>
+        <p class="intro">
+          Play without a connection. Earn stars, unlock new wave designs and
+          work toward 100 achievements. Sync achievements with Game Center if
+          you want to.
+        </p>
         <ol></ol>
       </section>
     </main>
     <footer class="wrap">
       <a class="brand" href="#top"
-        ><img src="assets/mark.svg" alt="" />DrummerBoy</a
-      ><button data-open="film">Watch trailer ↗</button>
+        ><img
+          src="assets/drummer-boy.svg"
+          width="550"
+          height="145"
+          alt="Drummer Boy" /></a
+      ><a href="privacy.html">Privacy</a>
     </footer>
-    <dialog id="film" aria-label="DrummerBoy trailer">
+    <dialog id="board" aria-labelledby="board-title">
+      <button class="close" aria-label="Close rankings">×</button>
+      <div class="label">Leaderboard</div>
+      <h3 id="board-title"></h3>
+      <p id="chart-info"></p>
+      <p>Best score per player · Ties share a rank</p>
+      <div id="places"></div>
+      <div id="board-status" role="status"></div>
+      <button class="outline" id="next" hidden>More players</button>
+    </dialog>
+    <dialog id="film" aria-label="Drummer Boy trailer">
       <button class="close" aria-label="Close trailer">×</button
       ><video
         controls
