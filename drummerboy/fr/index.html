@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="fr"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Drummer Boy — Tape sur la table</title>
+    <meta name="description" content="Apprends la batterie sur iPhone avec 10 leçons et 18 morceaux hors ligne. Enregistre tes rythmes dans Studio et consulte les classements de la communauté.">
+    <meta name="theme-color" content="#0c0c0e">
+    <link rel="icon" href="../assets/mark.svg">
+    <link rel="preload" href="../assets/anton.ttf" as="font" type="font/ttf" crossorigin="">
+    <link rel="stylesheet" href="../style.css?v=3">
+    <script defer="" src="../app.js?v=3"></script>
+    <script type="module" src="../community.js?v=3"></script>
+  <script id="messages" type="application/json">{"rateLimit": "Trop de requêtes. Patiente un instant.", "failure": "Impossible de charger les données en direct.", "retry": "Réessayer", "hits": "frappe/frappes", "rounds": "partie/parties", "unrated": "Sans note", "points": "pts", "avg": "Moyenne de {n} pts", "loadingBoard": "Chargement du classement…", "of": "sur", "players": "joueur/joueurs", "empty": "Aucun score pour le moment. Termine une partie dans l’app pour inscrire le premier score.", "loading": "Chargement des morceaux…", "none": "Aucun morceau trouvé. Essaie un autre titre ou niveau de difficulté.", "Easy": "Facile", "Medium": "Intermédiaire", "Hard": "Difficile", "guest": "Invité", "leaderboard": "Classement", "genres": {"Electronic": "Électronique", "Keyboard funk": "Funk de clavier", "Rock drums": "Batterie rock", "Neo-soul drums": "Batterie néo-soul", "Funk drums": "Batterie funk", "Syncopated drums": "Batterie syncopée", "Soul drums": "Batterie soul", "Indie rock": "Rock indé", "Guitar rock": "Rock à la guitare", "Guitar funk": "Funk à la guitare", "Wah funk": "Funk wah-wah", "Garage rock": "Garage rock", "Brass funk": "Funk cuivré"}}</script><link rel="alternate" hreflang="en" href="https://andresbrun.github.io/drummerboy/">
+<link rel="alternate" hreflang="es" href="https://andresbrun.github.io/drummerboy/es/">
+<link rel="alternate" hreflang="fr" href="https://andresbrun.github.io/drummerboy/fr/">
+<link rel="alternate" hreflang="de" href="https://andresbrun.github.io/drummerboy/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://andresbrun.github.io/drummerboy/pt-br/"><link rel="stylesheet" href="../languages.css"><script defer="" src="../languages.js"></script></head>
+  <body id="top">
+    <header class="wrap">
+      <a class="brand" href="#top"><img src="../assets/drummer-boy.svg" width="550" height="145" alt="Drummer Boy"></a>
+      <nav>
+        <a href="#play">Apprendre</a><a href="#studio">Studio</a><a href="#community">Communauté</a><a href="#tracks">Morceaux</a>
+        <button class="outline" data-open="kit"><svg width="21" height="22" viewBox="0 0 22 22" aria-hidden="true">
+            <path d="M2 9v4m4-8v12m5-16v20m5-15v10m4-8v6" stroke="currentColor" stroke-width="2.3"></path></svg><span>Jouer de la batterie</span></button>
+      <label class="language"><span aria-hidden="true">FR</span><select aria-label="Langue"><option lang="en" value="../">English</option><option lang="es" value="../es/">Español</option><option lang="fr" value="../fr/" selected>Français</option><option lang="de" value="../de/">Deutsch</option><option lang="pt-BR" value="../pt-br/">Português (Brasil)</option></select></label></nav>
+    </header>
+    <main>
+      <section class="hero wrap">
+        <div class="copy">
+          <div class="label"><svg width="15" height="21" viewBox="0 0 15 21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="1" y="1" width="13" height="19" rx="3"></rect>
+              <path d="M5 17h5"></path></svg><span>Jeu de rythme sur iPhone</span></div>
+          <h1><span class="lettering">Tape sur <strong>la table.</strong></span></h1>
+          <p>Apprends un rythme sur ton iPhone. Joue-le sur la table ou enregistre le tien.</p>
+          <button class="primary" data-open="film"><span class="triangle"></span>Voir la bande-annonce <small>0:23</small></button>
+          <a class="jump" href="#community">Classements de la communauté ↓</a>
+        </div>
+        <div class="art">
+          <svg class="waves" viewBox="0 0 1100 680" aria-hidden="true">
+            <defs>
+              <linearGradient id="pulse">
+                <stop stop-color="#ddff2e" stop-opacity="0"></stop>
+                <stop offset=".18" stop-color="#ddff2e"></stop>
+                <stop offset=".54" stop-color="#c5a0ff"></stop>
+                <stop offset="1" stop-color="#b591ff"></stop>
+              </linearGradient>
+            </defs>
+            <g stroke="url(#pulse)" fill="none"></g>
+          </svg>
+          <div class="phone">
+            <img src="../assets/fr/home.png" alt="Écran d’accueil avec les mains qui battent le rythme, Redline et le choix de la difficulté"><i></i>
+          </div>
+          <button class="note kick" data-hit="0" aria-label="Jouer de la grosse caisse"></button>
+          <button class="note snare" data-hit="1" aria-label="Jouer de la caisse claire"></button>
+          <svg class="rays" viewBox="0 0 100 90" aria-hidden="true">
+            <path fill="#f8f8ed" d="M63 63L49 4L62 1L70 61ZM75 64L88 20L98 25L81 67ZM53 77L0 50L8 38L57 70Z"></path>
+          </svg>
+        </div>
+      </section>
+      <div class="band">
+        <div>10 leçons de rythme <b aria-hidden="true">✦</b> 18 morceaux hors ligne <b aria-hidden="true">✦</b> 2 façons de jouer <b aria-hidden="true">✦</b> Studio de création <b aria-hidden="true">✦</b> Classements en direct <b aria-hidden="true">✦</b> </div>
+      </div>
+      <section id="play" class="wrap details">
+        <h2>Apprends à jouer</h2>
+        <div class="steps">
+          <article>
+            <img loading="lazy" src="../assets/fr/lesson.png" alt="Leçon avec grille rythmique et réglage du tempo">
+            <h3>01 &nbsp; Écoute le rythme</h3>
+            <p>Essaie un rythme rock. Écoute d’abord la batterie seule, puis tout le groupe. Ralentis à 60 BPM ou accélère progressivement jusqu’à 110.</p>
+            <button class="practice" data-open="kit">Essaie le rythme ↗</button>
+          </article>
+          <article>
+            <img loading="lazy" src="../assets/fr/round.png" alt="Notes de grosse caisse et de caisse claire qui défilent pendant une partie">
+            <h3>02 &nbsp; À toi de jouer</h3>
+            <p>Regarde les pads jouer deux fois le rythme. Répète-le cinq fois avec le métronome. Tape à gauche pour la grosse caisse et à droite pour la caisse claire.</p>
+          </article>
+          <article>
+            <img loading="lazy" src="../assets/fr/home.png" alt="Mains animées et choix de la difficulté pour Redline">
+            <h3>03 &nbsp; Joue sur un morceau</h3>
+            <p>Commence par Daylight en mode Facile. Suis les mains, puis joue sur l’écran ou pose l’iPhone à plat et calibre tes frappes sur la table.</p>
+          </article>
+        </div>
+      </section>
+      <section id="studio" class="wrap details studio">
+        <div class="studio-art">
+          <img src="../assets/fr/studio.png" alt="Studio avec un lien vidéo et le bouton Enregistrer le rythme" loading="lazy">
+        </div>
+        <div>
+          <div class="label">Studio de création</div>
+          <h2>Crée ton <br>propre rythme.</h2>
+          <p>Choisis une vidéo YouTube que tu as le droit d’utiliser. Joue de la grosse caisse et de la caisse claire pendant la lecture, puis ajuste le décalage et réécoute ta prise.</p>
+          <p>Garde ta prise sur ton iPhone ou choisis un niveau de difficulté et publie-la pour que tes amis tentent de battre ton score.</p>
+          <a class="jump" href="#community">Découvre les morceaux de la communauté ↓</a>
+        </div>
+      </section>
+      <section id="community" class="wrap details">
+        <div class="label">Jeu en ligne</div>
+        <h2>Morceaux de la communauté</h2>
+        <p class="intro">Choisis un rythme pour voir le meilleur score de chaque joueur. Consulte les classements en direct sans créer de compte.</p>
+        <div id="catalog">
+          <form id="filters">
+            <input type="search" aria-label="Morceau ou créateur" placeholder="Rechercher un morceau ou un créateur" maxlength="100">
+            <select aria-label="Difficulté">
+              <option value="">Tous les niveaux</option>
+              <option value="Easy">Facile</option>
+              <option value="Medium">Intermédiaire</option>
+              <option value="Hard">Difficile</option>
+            </select>
+            <select aria-label="Trier les morceaux">
+              <option value="Newest">Récents</option>
+              <option value="Top rated">Mieux notés</option>
+            </select>
+            <button class="outline">Rechercher</button>
+          </form>
+          <div id="status" role="status"></div>
+          <div id="songs"></div>
+          <button id="more" class="outline" hidden="">Voir plus de morceaux</button>
+        </div>
+      </section>
+      <section id="tracks" class="wrap details">
+        <div class="label">Facile · Intermédiaire · Difficile</div>
+        <h2>18 morceaux hors ligne</h2>
+        <p class="intro">Joue hors ligne. Gagne des étoiles, débloque de nouveaux motifs d’ondes et relève 100 défis. Tu peux synchroniser tes réalisations avec Game Center.</p>
+        <ol></ol>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#top"><img src="../assets/drummer-boy.svg" width="550" height="145" alt="Drummer Boy"></a><a href="privacy.html">Confidentialité</a>
+    </footer>
+    <dialog id="board" aria-labelledby="board-title">
+      <button class="close" aria-label="Fermer le classement">×</button>
+      <div class="label">Classement</div>
+      <h3 id="board-title"></h3>
+      <p id="chart-info"></p>
+      <p>Meilleur score par joueur · Même rang en cas d’égalité</p>
+      <div id="places"></div>
+      <div id="board-status" role="status"></div>
+      <button class="outline" id="next" hidden="">Plus de joueurs</button>
+    </dialog>
+    <dialog id="film" aria-label="Bande-annonce de Drummer Boy">
+      <button class="close" aria-label="Fermer la bande-annonce">×</button><video controls="" playsinline="" preload="none" src="../assets/redline.mp4" aria-label="Frappes simulées sur une table au rythme de Redline, un morceau de rock à 104 BPM"><track kind="subtitles" src="../assets/es/redline.vtt" srclang="es" label="Español"><track kind="subtitles" src="../assets/fr/redline.vtt" srclang="fr" label="Français" default><track kind="subtitles" src="../assets/de/redline.vtt" srclang="de" label="Deutsch"><track kind="subtitles" src="../assets/pt-br/redline.vtt" srclang="pt-BR" label="Português (Brasil)"></video>
+    </dialog>
+    <dialog id="kit" aria-labelledby="kit-title">
+      <button class="close" aria-label="Fermer la batterie">×</button>
+      <h2 id="kit-title">Backbeat rock</h2>
+      <p>Compte à intervalles réguliers. Joue la grosse caisse sur 1 et 3, la caisse claire sur 2 et 4. Touche les pads ou utilise les touches F et J.</p>
+      <div class="count">
+        <span aria-current="step">1 Grosse caisse</span><span>2 Caisse claire</span>
+        <span>3 Grosse caisse</span><span>4 Caisse claire</span>
+      </div>
+      <div class="pads">
+        <button data-hit="0">● <span>Grosse caisse</span><kbd>F</kbd></button><button data-hit="1">◆ <span>Caisse claire</span><kbd>J</kbd></button>
+      </div>
+    </dialog>
+
+
+</body></html>

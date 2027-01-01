@@ -1,243 +1,130 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Drummer Boy — Tap the table</title>
-    <meta
-      name="description"
-      content="Learn drums on iPhone with 10 lessons and 18 offline songs. Record rhythms in Studio, browse community songs and check live leaderboards."
-    />
-    <meta name="theme-color" content="#0c0c0e" />
-    <link rel="icon" href="assets/mark.svg" />
-    <link
-      rel="preload"
-      href="assets/anton.ttf"
-      as="font"
-      type="font/ttf"
-      crossorigin
-    />
-    <link rel="stylesheet" href="style.css?v=2" />
-    <script defer src="app.js"></script>
-    <script type="module" src="community.js?v=2"></script>
-  </head>
+    <meta name="description" content="Learn drums on iPhone with 10 lessons and 18 offline songs. Record rhythms in Studio, browse community songs and check live leaderboards.">
+    <meta name="theme-color" content="#0c0c0e">
+    <link rel="icon" href="assets/mark.svg">
+    <link rel="preload" href="assets/anton.ttf" as="font" type="font/ttf" crossorigin="">
+    <link rel="stylesheet" href="style.css?v=3">
+    <script defer="" src="app.js?v=3"></script>
+    <script type="module" src="community.js?v=3"></script>
+  <script id="messages" type="application/json">{"rateLimit": "Too many requests. Please wait a moment.", "failure": "Couldn’t load live data.", "retry": "Try again", "hits": "hit/hits", "rounds": "round/rounds", "unrated": "Unrated", "points": "pts", "avg": "{n} pts on average", "loadingBoard": "Loading rankings…", "of": "of", "players": "player/players", "empty": "No scores yet. Finish a round in the app to set the first score.", "loading": "Loading songs…", "none": "No songs found. Try another title or difficulty.", "Easy": "Easy", "Medium": "Medium", "Hard": "Hard", "guest": "Guest", "leaderboard": "Leaderboard", "genres": {"Electronic": "Electronic", "Keyboard funk": "Keyboard funk", "Rock drums": "Rock drums", "Neo-soul drums": "Neo-soul drums", "Funk drums": "Funk drums", "Syncopated drums": "Syncopated drums", "Soul drums": "Soul drums", "Indie rock": "Indie rock", "Guitar rock": "Guitar rock", "Guitar funk": "Guitar funk", "Wah funk": "Wah funk", "Garage rock": "Garage rock", "Brass funk": "Brass funk"}}</script><link rel="alternate" hreflang="en" href="https://andresbrun.github.io/drummerboy/">
+<link rel="alternate" hreflang="es" href="https://andresbrun.github.io/drummerboy/es/">
+<link rel="alternate" hreflang="fr" href="https://andresbrun.github.io/drummerboy/fr/">
+<link rel="alternate" hreflang="de" href="https://andresbrun.github.io/drummerboy/de/">
+<link rel="alternate" hreflang="pt-BR" href="https://andresbrun.github.io/drummerboy/pt-br/"><link rel="stylesheet" href="languages.css"><script defer="" src="languages.js"></script></head>
   <body id="top">
     <header class="wrap">
-      <a class="brand" href="#top"
-        ><img
-          src="assets/drummer-boy.svg"
-          width="550"
-          height="145"
-          alt="Drummer Boy"
-      /></a>
+      <a class="brand" href="#top"><img src="assets/drummer-boy.svg" width="550" height="145" alt="Drummer Boy"></a>
       <nav>
-        <a href="#play">Learn</a><a href="#studio">Studio</a
-        ><a href="#community">Community</a><a href="#tracks">Tracks</a>
-        <button class="outline" data-open="kit">
-          <svg width="21" height="22" viewBox="0 0 22 22" aria-hidden="true">
-            <path
-              d="M2 9v4m4-8v12m5-16v20m5-15v10m4-8v6"
-              stroke="currentColor"
-              stroke-width="2.3"
-            /></svg
-          >Try the drums
-        </button>
-      </nav>
+        <a href="#play">Learn</a><a href="#studio">Studio</a><a href="#community">Community</a><a href="#tracks">Tracks</a>
+        <button class="outline" data-open="kit"><svg width="21" height="22" viewBox="0 0 22 22" aria-hidden="true">
+            <path d="M2 9v4m4-8v12m5-16v20m5-15v10m4-8v6" stroke="currentColor" stroke-width="2.3"></path></svg><span>Try the drums</span></button>
+      <label class="language"><span aria-hidden="true">EN</span><select aria-label="Language"><option lang="en" value="./" selected>English</option><option lang="es" value="es/">Español</option><option lang="fr" value="fr/">Français</option><option lang="de" value="de/">Deutsch</option><option lang="pt-BR" value="pt-br/">Português (Brasil)</option></select></label></nav>
     </header>
     <main>
       <section class="hero wrap">
         <div class="copy">
-          <div class="label">
-            <svg
-              width="15"
-              height="21"
-              viewBox="0 0 15 21"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              aria-hidden="true"
-            >
-              <rect x="1" y="1" width="13" height="19" rx="3" />
-              <path d="M5 17h5" /></svg
-            >Rhythm game for iPhone
-          </div>
-          <h1>
-            <img
-              src="assets/tap-the-table.svg"
-              width="1160"
-              height="703"
-              alt="Tap the table."
-              fetchpriority="high"
-            />
-          </h1>
-          <p>
-            Learn a beat on your iPhone. Play it on your table or record a
-            rhythm of your own.
-          </p>
-          <button class="primary" data-open="film">
-            <span class="triangle"></span>Watch trailer <small>0:23</small>
-          </button>
+          <div class="label"><svg width="15" height="21" viewBox="0 0 15 21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="1" y="1" width="13" height="19" rx="3"></rect>
+              <path d="M5 17h5"></path></svg><span>Rhythm game for iPhone</span></div>
+          <h1><img src="assets/tap-the-table.svg" width="1160" height="703" alt="Tap the table." fetchpriority="high"></h1>
+          <p>Learn a beat on your iPhone. Play it on your table or record a rhythm of your own.</p>
+          <button class="primary" data-open="film"><span class="triangle"></span>Watch trailer <small>0:23</small></button>
           <a class="jump" href="#community">Community rankings ↓</a>
         </div>
         <div class="art">
           <svg class="waves" viewBox="0 0 1100 680" aria-hidden="true">
             <defs>
               <linearGradient id="pulse">
-                <stop stop-color="#ddff2e" stop-opacity="0" />
-                <stop offset=".18" stop-color="#ddff2e" />
-                <stop offset=".54" stop-color="#c5a0ff" />
-                <stop offset="1" stop-color="#b591ff" />
+                <stop stop-color="#ddff2e" stop-opacity="0"></stop>
+                <stop offset=".18" stop-color="#ddff2e"></stop>
+                <stop offset=".54" stop-color="#c5a0ff"></stop>
+                <stop offset="1" stop-color="#b591ff"></stop>
               </linearGradient>
             </defs>
             <g stroke="url(#pulse)" fill="none"></g>
           </svg>
           <div class="phone">
-            <img
-              src="assets/home.png"
-              alt="Home screen with drumming hands, the Redline track and difficulty selector"
-            /><i></i>
+            <img src="assets/home.png" alt="Home screen with drumming hands, the Redline track and difficulty selector"><i></i>
           </div>
-          <button
-            class="note kick"
-            data-hit="0"
-            aria-label="Play kick"
-          ></button>
-          <button
-            class="note snare"
-            data-hit="1"
-            aria-label="Play snare"
-          ></button>
+          <button class="note kick" data-hit="0" aria-label="Play kick"></button>
+          <button class="note snare" data-hit="1" aria-label="Play snare"></button>
           <svg class="rays" viewBox="0 0 100 90" aria-hidden="true">
-            <path
-              fill="#f8f8ed"
-              d="M63 63L49 4L62 1L70 61ZM75 64L88 20L98 25L81 67ZM53 77L0 50L8 38L57 70Z"
-            />
+            <path fill="#f8f8ed" d="M63 63L49 4L62 1L70 61ZM75 64L88 20L98 25L81 67ZM53 77L0 50L8 38L57 70Z"></path>
           </svg>
         </div>
       </section>
       <div class="band">
-        <div>
-          10 rhythm lessons <b aria-hidden="true">✦</b> 18 offline songs
-          <b aria-hidden="true">✦</b> 2 ways to play
-          <b aria-hidden="true">✦</b> Creator Studio
-          <b aria-hidden="true">✦</b> Live rankings <b aria-hidden="true">✦</b>
-        </div>
+        <div>10 rhythm lessons <b aria-hidden="true">✦</b> 18 offline songs <b aria-hidden="true">✦</b> 2 ways to play <b aria-hidden="true">✦</b> Creator Studio <b aria-hidden="true">✦</b> Live rankings <b aria-hidden="true">✦</b> </div>
       </div>
       <section id="play" class="wrap details">
         <h2>Learn to play</h2>
         <div class="steps">
           <article>
-            <img
-              loading="lazy"
-              src="assets/lesson.png"
-              alt="Rhythm lesson with a beat grid and tempo control"
-            />
+            <img loading="lazy" src="assets/lesson.png" alt="Rhythm lesson with a beat grid and tempo control">
             <h3>01 &nbsp; Hear the pattern</h3>
-            <p>
-              Try a rock backbeat. Listen to the drums alone, then switch to the
-              full band. Slow it down to 60 BPM or work up to 110.
-            </p>
+            <p>Try a rock backbeat. Listen to the drums alone, then switch to the full band. Slow it down to 60 BPM or work up to 110.</p>
             <button class="practice" data-open="kit">Try the backbeat ↗</button>
           </article>
           <article>
-            <img
-              loading="lazy"
-              src="assets/round.png"
-              alt="Falling kick and snare notes during a round"
-            />
+            <img loading="lazy" src="assets/round.png" alt="Falling kick and snare notes during a round">
             <h3>02 &nbsp; Play it back</h3>
-            <p>
-              Watch the pads play twice. Then take over for five loops with the
-              metronome. Tap kick on the left and snare on the right.
-            </p>
+            <p>Watch the pads play twice. Then take over for five loops with the metronome. Tap kick on the left and snare on the right.</p>
           </article>
           <article>
-            <img
-              loading="lazy"
-              src="assets/home.png"
-              alt="Animated hands and Redline difficulty selector"
-            />
+            <img loading="lazy" src="assets/home.png" alt="Animated hands and Redline difficulty selector">
             <h3>03 &nbsp; Take it to a song</h3>
-            <p>
-              Start with Daylight on Easy. Follow the hands, then play on screen
-              or lay your phone flat and calibrate your tabletop taps.
-            </p>
+            <p>Start with Daylight on Easy. Follow the hands, then play on screen or lay your phone flat and calibrate your tabletop taps.</p>
           </article>
         </div>
       </section>
       <section id="studio" class="wrap details studio">
         <div class="studio-art">
-          <img
-            src="assets/studio.png"
-            alt="Studio recording setup with a video link and Record rhythm button"
-            loading="lazy"
-          />
+          <img src="assets/studio.png" alt="Studio recording setup with a video link and Record rhythm button" loading="lazy">
         </div>
         <div>
           <div class="label">Creator Studio</div>
-          <h2>Make your <br />own rhythm.</h2>
-          <p>
-            Choose a YouTube video you have permission to use. Tap kick and
-            snare as it plays, then adjust the timing and play your take back.
-          </p>
-          <p>
-            Keep it on your iPhone or publish it with a difficulty level so
-            friends can try to beat your score.
-          </p>
+          <h2>Make your <br>own rhythm.</h2>
+          <p>Choose a YouTube video you have permission to use. Tap kick and snare as it plays, then adjust the timing and play your take back.</p>
+          <p>Keep it on your iPhone or publish it with a difficulty level so friends can try to beat your score.</p>
           <a class="jump" href="#community">Explore community songs ↓</a>
         </div>
       </section>
       <section id="community" class="wrap details">
         <div class="label">Online play</div>
         <h2>Community songs</h2>
-        <p class="intro">
-          Pick a rhythm to see each player’s best score. Browse the live
-          rankings without an account.
-        </p>
+        <p class="intro">Pick a rhythm to see each player’s best score. Browse the live rankings without an account.</p>
         <div id="catalog">
           <form id="filters">
-            <input
-              type="search"
-              aria-label="Song or creator"
-              placeholder="Search songs or creators"
-              maxlength="100"
-            />
+            <input type="search" aria-label="Song or creator" placeholder="Search songs or creators" maxlength="100">
             <select aria-label="Difficulty">
               <option value="">All levels</option>
-              <option>Easy</option>
-              <option>Medium</option>
-              <option>Hard</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
             </select>
             <select aria-label="Sort songs">
-              <option>Newest</option>
-              <option>Top rated</option>
+              <option value="Newest">Newest</option>
+              <option value="Top rated">Top rated</option>
             </select>
             <button class="outline">Search</button>
           </form>
           <div id="status" role="status"></div>
           <div id="songs"></div>
-          <button id="more" class="outline" hidden>Show more songs</button>
+          <button id="more" class="outline" hidden="">Show more songs</button>
         </div>
       </section>
       <section id="tracks" class="wrap details">
         <div class="label">Easy · Medium · Hard</div>
         <h2>18 offline songs</h2>
-        <p class="intro">
-          Play without a connection. Earn stars, unlock new wave designs and
-          work toward 100 achievements. Sync achievements with Game Center if
-          you want to.
-        </p>
+        <p class="intro">Play without a connection. Earn stars, unlock new wave designs and work toward 100 achievements. Sync achievements with Game Center if you want to.</p>
         <ol></ol>
       </section>
     </main>
     <footer class="wrap">
-      <a class="brand" href="#top"
-        ><img
-          src="assets/drummer-boy.svg"
-          width="550"
-          height="145"
-          alt="Drummer Boy" /></a
-      ><a href="privacy.html">Privacy</a>
+      <a class="brand" href="#top"><img src="assets/drummer-boy.svg" width="550" height="145" alt="Drummer Boy"></a><a href="privacy.html">Privacy</a>
     </footer>
     <dialog id="board" aria-labelledby="board-title">
       <button class="close" aria-label="Close rankings">×</button>
@@ -247,33 +134,23 @@
       <p>Best score per player · Ties share a rank</p>
       <div id="places"></div>
       <div id="board-status" role="status"></div>
-      <button class="outline" id="next" hidden>More players</button>
+      <button class="outline" id="next" hidden="">More players</button>
     </dialog>
     <dialog id="film" aria-label="Drummer Boy trailer">
-      <button class="close" aria-label="Close trailer">×</button
-      ><video
-        controls
-        playsinline
-        preload="none"
-        src="assets/redline.mp4"
-        aria-label="Simulated table taps in time with Redline, a guitar rock track at 104 BPM"
-      ></video>
+      <button class="close" aria-label="Close trailer">×</button><video controls="" playsinline="" preload="none" src="assets/redline.mp4" aria-label="Simulated table taps in time with Redline, a guitar rock track at 104 BPM"><track kind="subtitles" src="assets/es/redline.vtt" srclang="es" label="Español"><track kind="subtitles" src="assets/fr/redline.vtt" srclang="fr" label="Français"><track kind="subtitles" src="assets/de/redline.vtt" srclang="de" label="Deutsch"><track kind="subtitles" src="assets/pt-br/redline.vtt" srclang="pt-BR" label="Português (Brasil)"></video>
     </dialog>
     <dialog id="kit" aria-labelledby="kit-title">
       <button class="close" aria-label="Close drums">×</button>
       <h2 id="kit-title">Rock backbeat</h2>
-      <p>
-        Count evenly. Play kick on 1 and 3, snare on 2 and 4. Tap the pads or
-        press F and J.
-      </p>
+      <p>Count evenly. Play kick on 1 and 3, snare on 2 and 4. Tap the pads or press F and J.</p>
       <div class="count">
         <span aria-current="step">1 Kick</span><span>2 Snare</span>
         <span>3 Kick</span><span>4 Snare</span>
       </div>
       <div class="pads">
-        <button data-hit="0">● &nbsp; Kick <kbd>F</kbd></button
-        ><button data-hit="1">◆ &nbsp; Snare <kbd>J</kbd></button>
+        <button data-hit="0">● <span>Kick</span><kbd>F</kbd></button><button data-hit="1">◆ <span>Snare</span><kbd>J</kbd></button>
       </div>
     </dialog>
-  </body>
-</html>
+
+
+</body></html>
