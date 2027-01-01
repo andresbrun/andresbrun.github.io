@@ -17,9 +17,9 @@
       type="font/ttf"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
     <script defer src="app.js"></script>
-    <script type="module" src="community.js"></script>
+    <script type="module" src="community.js?v=2"></script>
   </head>
   <body id="top">
     <header class="wrap">
@@ -191,34 +191,10 @@
         <div class="label">Online play</div>
         <h2>Community songs</h2>
         <p class="intro">
-          Find a rhythm to play in the app. Each version has its own difficulty,
-          star rating and leaderboard.
+          Pick a rhythm to see each player’s best score. Browse the live
+          rankings without an account.
         </p>
-        <div id="preview">
-          <div class="examples">
-            <div>
-              <strong>DtMF</strong>Bad Bunny<span>Hard · 138 hits</span>
-            </div>
-            <div>
-              <strong>Billie Jean</strong>Michael Jackson<span
-                >Medium · 140 hits</span
-              >
-            </div>
-            <div>
-              <strong>Starboy</strong>The Weeknd feat. Daft Punk<span
-                >Medium · 119 hits</span
-              >
-            </div>
-          </div>
-          <button class="primary" id="browse">
-            Browse songs &amp; rankings →
-          </button>
-          <p class="notice">
-            Opens a live catalog with an anonymous Supabase session in this tab.
-            <a href="privacy.html#website">Privacy</a>
-          </p>
-        </div>
-        <div id="catalog" hidden>
+        <div id="catalog">
           <form id="filters">
             <input
               type="search"
